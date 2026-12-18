@@ -92,19 +92,19 @@
   /* ===== ヘッダー ===== */
   .topbar {
     position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
     padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
   }
   .topbar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand svg { width: 24px; height: 24px; overflow: visible; }
-  .brand .mark-sat { transform-box: view-box; transform-origin: 50% 50%; animation: orbit 24s linear infinite; animation-delay: -3s; }
-  .brand .mark-sat circle { fill: var(--accent-strong); filter: drop-shadow(0 0 3px var(--accent-strong)); }
-  .brand-name { font-family: var(--mono); font-weight: 600; letter-spacing: .22em; font-size: 14px; }
+  .brand .mark-sat { transform: rotate(45deg); transform-box: view-box; transform-origin: 50% 50%; }
+  .brand .mark-sat circle { fill: var(--accent-strong); }
+  .brand-name { font-family: var(--mono); font-weight: 700; letter-spacing: .2em; font-size: 15px; color: var(--text); }
   .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .08em; margin-left: 2px; }
-  .topbar .date { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+  @media (max-width: 370px) { .brand-sub { display: none; } }
+  .topbar .date { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--text); opacity: .8; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
   main { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; }
 
@@ -679,8 +679,6 @@
 
     <div class="state" id="todayEmpty" hidden>
       <div class="big">まだ何も登録されていません</div>
-      <p>右下の ＋ から追加するか、おすすめ項目をまとめて登録できます。</p>
-      <p>ブラウザで使っていたデータがある場合は、設定の「バックアップ」でファイルから読み込めます。</p>
       <button class="btn primary" data-act="goto-settings">おすすめ項目を見る</button>
     </div>
 
@@ -705,10 +703,6 @@
       <div class="sec-head"><span class="eyebrow">Dinner</span><span class="ttl">今日の献立</span></div>
       <div id="mealToday"></div>
     </div>
-
-    <button class="link-row" id="backupLink" data-act="goto" data-view="settings" data-scroll="backupPanel" hidden>
-      <span class="eyebrow">Backup</span><span class="ttl" id="backupLinkText"></span><svg class="ico"><use href="#i-right"/></svg>
-    </button>
 
     <button class="link-row" id="shopLink" data-act="goto" data-view="shop" hidden>
       <span class="eyebrow">Shop</span><span class="ttl">買い物リスト</span><b id="shopLinkCount">0</b><span>件</span><svg class="ico"><use href="#i-right"/></svg>
@@ -784,47 +778,11 @@
         <button data-tpl-kind="stock">消耗品</button>
         <button data-tpl-kind="meal">献立</button>
       </div>
-      <p id="tplNote"></p>
       <div class="tpl-tools"><span class="mono" id="tplCount"></span><button type="button" class="btn-text" id="tplAllBtn">すべて選択</button></div>
       <div id="tplList"></div>
       <div class="acts"><button class="btn primary" id="tplAddBtn">選んだ項目を追加</button></div>
     </div>
 
-    <div class="panel" id="backupPanel">
-      <div class="eyebrow">03 / Backup</div>
-      <h2>バックアップ</h2>
-      <p class="status-line" id="backupStatus"></p>
-      <div class="acts">
-        <button class="btn primary" id="saveFileBtn">ファイルに保存</button>
-        <button class="btn" id="loadFileBtn">ファイルから読み込む</button>
-      </div>
-      <input type="file" id="importFile" hidden>
-      <details class="alt">
-        <summary>文字列でコピー・貼り付けする（予備の方法）</summary>
-        <div class="sub-h">書き出し</div>
-        <textarea id="exportText" readonly></textarea>
-        <div class="acts"><button class="btn" id="copyBtn">コピーする</button></div>
-        <div class="sub-h">読み込み</div>
-        <textarea id="importText"></textarea>
-        <div class="acts"><button class="btn danger" id="importBtn">読み込んで置き換える</button></div>
-      </details>
-    </div>
-
-    <div class="panel" id="installPanel" hidden>
-      <div class="eyebrow">04 / Install</div>
-      <h2>ホーム画面に追加して使う</h2>
-      <ol class="steps">
-        <li>iPhone（Safari）：画面下の共有ボタン → 「ホーム画面に追加」</li>
-        <li>Android（Chrome）：右上のメニュー → 「ホーム画面に追加」または「アプリをインストール」</li>
-      </ol>
-      <p class="note-strong"><strong>iPhone では、今のデータはホーム画面のアプリに自動では引き継がれません。</strong>追加する前に上の「ファイルに保存」でバックアップし、ホーム画面のアプリを開いてから「ファイルから読み込む」を行ってください。</p>
-    </div>
-
-    <div class="panel">
-      <div class="eyebrow">05 / About</div>
-      <h2>このアプリについて</h2>
-      <p class="mono" id="statsLine" style="margin:0"></p>
-    </div>
   </section>
 </main>
 
@@ -1073,12 +1031,6 @@
       { name: 'グラタン', genre: 'その他', ingredients: ['マカロニ', '鶏もも肉', '玉ねぎ', '牛乳', 'チーズ'] },
       { name: 'お好み焼き', genre: 'その他', ingredients: ['キャベツ', '豚バラ肉', '卵', 'お好み焼き粉'] },
     ],
-  };
-  const TPL_NOTE = {
-    task: '追加直後は「未記録」となり、今日やることの最後に並びます。最近やったものは「完了」を押すか、日付を直してください。',
-    routine: '毎日のチェックリストです。曜日の指定はあとから編集できます。',
-    stock: '在庫数 0・今日から使い始めた扱いで追加します。手元の在庫数や日数は「買い物 → 消耗品ストック」で調整してください。',
-    meal: '材料つきで追加します。材料はあとから自由に編集できます。',
   };
 
   // =========================================================
@@ -1681,7 +1633,7 @@
       $('cnt30').textContent = M.due.filter((e) => passFilter(e, '30')).length;
       let html;
       if (M.due.length === 0) html = '<div class="state"><p>今日の家事・交換はありません。</p></div>';
-      else if (dueF.length === 0) html = `<div class="state"><div class="big">この条件のものはありません</div><p>絞り込みで ${M.due.length} 件を非表示にしています。</p></div>`;
+      else if (dueF.length === 0) html = `<div class="state"><div class="big">この条件のものはありません</div><p>${M.due.length}件を非表示中</p></div>`;
       else html = dueF.map((e) => entryRow(e, 'due')).join('');
       $('todayList').innerHTML = html;
     }
@@ -1689,13 +1641,6 @@
     // 献立
     $('mealSec').hidden = D.meals.length === 0;
     if (D.meals.length) $('mealToday').innerHTML = mealCardHTML();
-
-    // バックアップの声かけ
-    const lb = getLastBackup();
-    const since = lb ? diffDays(state.today, lb) : null;
-    const needBackup = !!hasAny && (since === null || since >= 14);
-    $('backupLink').hidden = !needBackup;
-    if (needBackup) $('backupLinkText').textContent = since === null ? 'まだバックアップしていません' : `前回のバックアップから ${since}日`;
 
     // 買い物リストへの導線
     const sc = shopCount();
@@ -1770,7 +1715,6 @@
   }
   const catHead = (name, n) => `<div class="cat-head"><span class="name">${esc(name)}</span><span class="n">${pad(n)}</span></div>`;
   const emptyState = (title, kind) => `<div class="state"><div class="big">${esc(title)}</div>
-    <p>右下の ＋ から追加するか、設定の「おすすめ項目」からまとめて登録できます。</p>
     <button class="btn primary" data-act="goto-tpl" data-kind="${kind}">おすすめ項目を見る</button></div>`;
 
   // =========================================================
@@ -1792,8 +1736,7 @@
       const items = D.shopping.filter((x) => !x.done);
       const done = D.shopping.filter((x) => x.done);
       if (!auto.length && !items.length && !done.length) {
-        html += `<div class="state" style="margin-top:14px"><div class="big">買うものはありません</div>
-          <p>上の欄から追加できます。消耗品の在庫が少なくなると、ここに自動で表示されます。</p></div>`;
+        html += `<div class="state" style="margin-top:14px"><div class="big">買うものはありません</div></div>`;
       }
       if (auto.length) {
         html += `<div class="sec-head"><span class="eyebrow">Auto</span><span class="ttl">在庫が少ない消耗品</span><span class="n">${auto.length}</span></div>`;
@@ -1825,7 +1768,6 @@
     } else {
       if (!D.stocks.length) { $('shopBody').innerHTML = emptyState('消耗品はまだありません', 'stock'); return; }
       const list = D.stocks.map((s) => ({ s, si: stockInfo(s) })).sort((a, b) => a.si.totalLeft - b.si.totalLeft || byName(a.s, b.s));
-      html += `<p class="hint-line" style="font-size:12.5px;color:var(--muted);margin:2px 2px 10px">「交換」で新しいものを開けた日を記録し、実際にもった日数から目安を自動で調整します。「+」は買って在庫に加えたときに押します。</p>`;
       for (const { s, si } of list) {
         let k, label;
         if (si.buy) { k = 'k-over'; label = '買い時'; }
@@ -1877,7 +1819,6 @@
     const D = state.D;
     const kind = state.tplKind;
     document.querySelectorAll('#tplSeg button').forEach((b) => b.classList.toggle('active', b.dataset.tplKind === kind));
-    $('tplNote').textContent = TPL_NOTE[kind];
     const names = new Set(D[COLL[kind]].map((x) => x.name));
     const list = TEMPLATES[kind];
     const sub = (tp) => {
@@ -1898,12 +1839,6 @@
     }).join('');
     updateTplButtons();
     renderLookSettings();
-    $('exportText').value = backupJSON();
-    const lb = getLastBackup();
-    $('backupStatus').innerHTML = `最終バックアップ：<b>${lb ? esc(fmtMD(lb)) + (lb === state.today ? '（今日）' : `（${diffDays(state.today, lb)}日前）`) : 'まだありません'}</b>`;
-    $('installPanel').hidden = isStandalone();
-    $('statsLine').innerHTML = `家事 ${D.tasks.length} · ルーティン ${D.routines.length} · 消耗品 ${D.stocks.length} · 献立 ${D.meals.length} · 買い物 ${D.shopping.length}<br>`
-      + `起動方法：${isStandalone() ? 'ホーム画面のアプリ' : 'ブラウザ'} · 保存の保護：${state.persisted === true ? '有効' : state.persisted === false ? 'ブラウザ任せ' : '不明'}`;
   }
 
   function updateTplButtons() {
@@ -1913,7 +1848,7 @@
     $('tplAddBtn').disabled = n === 0;
     $('tplAllBtn').hidden = boxes.length === 0;
     $('tplAllBtn').textContent = boxes.length && n === boxes.length ? '選択を解除' : 'すべて選択';
-    $('tplCount').textContent = `${boxes.length}件 追加できます`;
+    $('tplCount').textContent = `${boxes.length}件`;
   }
 
   // =========================================================
@@ -1922,7 +1857,7 @@
   function render() {
     state.today = localDateStr();
     const [y, m, d] = state.today.split('-');
-    $('todayLabel').textContent = `${y}.${m}.${d} ${WEEK_EN[weekday(state.today)]}`;
+    $('todayLabel').textContent = `${Number(m)}月${Number(d)}日（${WEEK_JA[weekday(state.today)]}）`;
     for (const v of VIEWS) $('view-' + v).hidden = state.view !== v;
     document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
     document.querySelectorAll('#filterSeg button').forEach((b) => b.classList.toggle('active', b.dataset.filter === state.filter));
@@ -1945,24 +1880,6 @@
     render();
     window.scrollTo(0, 0);
   }
-
-  // =========================================================
-  // バックアップ日・起動方法
-  // =========================================================
-  const BACKUP_KEY = 'kurashi.lastBackup';
-  const backupJSON = () => JSON.stringify({ version: DATA_VERSION, exportedAt: new Date().toISOString(), ...state.D }, null, 2);
-  function getLastBackup() {
-    try {
-      const v = localStorage.getItem(BACKUP_KEY);
-      return isDateStr(v) ? v : null;
-    } catch (_) { return null; }
-  }
-  function markBackedUp() {
-    try { localStorage.setItem(BACKUP_KEY, localDateStr()); } catch (_) { /* 保存できない環境 */ }
-    render();
-  }
-  const isTouch = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  const isStandalone = () => !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
 
   // =========================================================
   // テーマ・色（アクセントカラーと背景のトーンは自分で選べる）
@@ -2241,7 +2158,7 @@
         nameField(''),
         { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: TASK_CATS },
         { k: 'cycle', t: 'num', ey: 'Cycle', label: '周期', unit: '日ごと', min: 1, max: 3650, req: true, chips: CYCLE_PRESETS.map((p) => ({ v: p.days, label: p.label })) },
-        { k: 'last', t: 'date', ey: 'Last', label: '前回実施日', hint: '空欄（未記録）の場合は「今日やること」に表示されます。' },
+        { k: 'last', t: 'date', ey: 'Last', label: '前回実施日' },
         { k: 'minutes', t: 'num', ey: 'Time', label: '所要時間の目安', unit: '分', min: 0, max: 999, chips: numChips([5, 10, 15, 30, 60], '分') },
       ],
       defaults: () => ({ cycle: 7, minutes: 10, last: null }),
@@ -2253,7 +2170,7 @@
       fields: [
         nameField(''),
         { k: 'slot', t: 'pick', ey: 'When', label: '時間帯', options: SLOTS.map((s) => ({ v: s.v, label: s.label })) },
-        { k: 'days', t: 'weekdays', ey: 'Days', label: '曜日', hint: '何も選ばない場合は毎日です。' },
+        { k: 'days', t: 'weekdays', ey: 'Days', label: '曜日' },
       ],
       defaults: () => ({ slot: 'morning', days: [] }),
       create: (v) => ({ id: uid(), ...v, created: state.today }),
@@ -2265,16 +2182,14 @@
         { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: STOCK_CATS },
         { k: 'days', t: 'num', ey: 'Life', label: '1個あたりもつ日数（目安）', unit: '日', min: 1, max: 3650, req: true, chips: numChips([7, 14, 30, 60, 90], '日') },
         { k: 'stock', t: 'num', ey: 'Stock', label: '在庫（未開封の数）', unit: '個', min: 0, max: 999, req: true, chips: numChips([0, 1, 2, 3, 5], '個') },
-        { k: 'opened', t: 'date', ey: 'Opened', label: '今のを使い始めた日', hint: '空欄の場合は今日になります。', noClear: true, emptyToday: true },
+        { k: 'opened', t: 'date', ey: 'Opened', label: '今のを使い始めた日', noClear: true, emptyToday: true },
         { k: 'lead', t: 'num', ey: 'Alert', label: 'なくなる何日前に買い物リストへ出すか', unit: '日前', min: 0, max: 365, req: true, chips: numChips([3, 7, 14], '日') },
         { k: 'buyQty', t: 'num', ey: 'Buy', label: '1回に買う数', unit: '個', min: 1, max: 99, req: true, chips: numChips([1, 2, 3], '個') },
       ],
       defaults: () => ({ days: 30, stock: 0, opened: state.today, lead: 7, buyQty: 1 }),
       create: (v) => ({ id: uid(), ...v, history: [], snooze: null, lastReplaced: null }),
       beforeUpdate: (it, v) => { if (it.opened !== v.opened) it.snooze = null; },
-      note: (it) => (it && it.history.length
-        ? `実際にもった日数（直近${it.history.length}回）：${it.history.join('・')}日。交換するたびに平均で目安を更新します。`
-        : '交換するたびに実際にもった日数を記録し、目安を自動で調整します。'),
+      note: (it) => (it && it.history.length ? `実績：${it.history.join('・')}日` : ''),
     },
     meal: {
       coll: 'meals', title: '献立',
@@ -2282,7 +2197,7 @@
         nameField(''),
         { k: 'genre', t: 'cat', ey: 'Genre', label: 'ジャンル', defaults: GENRES },
         { k: 'ingredients', t: 'area', ey: 'Items', label: '材料（1行に1つ）', ph: '' },
-        { k: 'last', t: 'date', ey: 'Last', label: '前回作った日', hint: '空欄の場合は「まだ作ったことがない」扱いで、優先して提案されます。' },
+        { k: 'last', t: 'date', ey: 'Last', label: '前回作った日' },
       ],
       defaults: () => ({ ingredients: [], last: null }),
       create: (v) => ({ id: uid(), ...v }),
@@ -2427,7 +2342,7 @@
       <form id="entryForm" data-kind="${kind}" data-id="${item ? esc(item.id) : ''}" novalidate>
         <div class="form-error" id="formError" hidden></div>
         ${def.fields.map((f) => fieldHTML(kind, f, vals[f.k])).join('')}
-        ${def.note ? `<p class="form-note">${esc(def.note(item))}</p>` : ''}
+        ${def.note && def.note(item) ? `<p class="form-note">${esc(def.note(item))}</p>` : ''}
         <div class="sheet-actions">
           <button type="button" class="btn" data-act="close-sheet">キャンセル</button>
           <button type="submit" class="btn primary">保存する</button>
@@ -2446,7 +2361,7 @@
       ['shop', 'cart', '買い物', '買い物リストに追加'],
     ];
     openSheet(`<div class="sheet-head"><h2>何を追加しますか</h2><span class="eyebrow">Add</span></div>
-      <div class="chooser">${items.map(([k, ic, t, d]) => `<button data-act="new" data-kind="${k}"><span class="ci">${icon(ic)}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+      <div class="chooser">${items.map(([k, ic, t, d]) => `<button data-act="new" data-kind="${k}"><span class="ci">${icon(ic)}</span><span><b>${t}</b></span></button>`).join('')}</div>
       <div class="sheet-actions" style="grid-template-columns:1fr;margin-top:12px"><button type="button" class="btn" data-act="close-sheet">閉じる</button></div>`);
   }
   function formError(msg) {
@@ -2668,78 +2583,6 @@
     });
   });
 
-  // =========================================================
-  // バックアップ（ファイル／文字列）
-  // =========================================================
-  async function saveBackupFile() {
-    const name = `kurashi-backup-${state.today}.json`;
-    const json = backupJSON();
-    const blob = new Blob([json], { type: 'application/json' });
-    let file = null;
-    try { file = new File([blob], name, { type: 'application/json' }); } catch (_) { /* 古いブラウザ */ }
-    // スマホは共有メニュー（iPhone は「"ファイル"に保存」で iCloud Drive へ）、PC はダウンロード
-    if (file && isTouch() && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: 'KURASHI バックアップ' });
-        markBackedUp();
-        showToast('バックアップを保存しました');
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return; // 共有メニューを閉じただけ
-      }
-    }
-    downloadBlob(blob, name);
-    markBackedUp();
-    showToast(`${name} を保存しました`);
-  }
-  function downloadBlob(blob, name) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
-  // 文字列（ファイルの中身・貼り付け）から読み込む
-  function importFromText(text) {
-    let data;
-    try {
-      data = normalizeData(JSON.parse(text));
-    } catch (e) {
-      showToast('読み込めませんでした（このアプリのバックアップか確認してください）');
-      return false;
-    }
-    const cnt = (d) => d.tasks.length + d.routines.length + d.stocks.length + d.meals.length + d.shopping.length;
-    if (!confirm(`${cnt(data)}件の項目を読み込みます。\n今のデータ（${cnt(state.D)}件）は置き換わります。よろしいですか？`)) return false;
-    commit(`${cnt(data)}件を読み込みました`, () => { state.D = data; });
-    return true;
-  }
-  $('saveFileBtn').addEventListener('click', () => { saveBackupFile(); });
-  $('loadFileBtn').addEventListener('click', () => $('importFile').click());
-  $('importFile').addEventListener('change', async (e) => {
-    const f = e.target.files && e.target.files[0];
-    e.target.value = ''; // 同じファイルをもう一度選べるようにする
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) { showToast('ファイルが大きすぎます（5MBまで）'); return; }
-    try {
-      importFromText(await f.text());
-    } catch (_) {
-      showToast('ファイルを読み込めませんでした');
-    }
-  });
-  $('copyBtn').addEventListener('click', async () => {
-    const ok = await copyText($('exportText').value);
-    if (ok) markBackedUp();
-    showToast(ok ? 'コピーしました' : '自動コピーできませんでした。文字を選択して手動でコピーしてください');
-  });
-  $('importBtn').addEventListener('click', () => {
-    const text = $('importText').value.trim();
-    if (!text) { showToast('貼り付け欄が空です'); return; }
-    if (importFromText(text)) $('importText').value = '';
-  });
-
   // 日付が変わったら再描画（開きっぱなし対策）
   function refreshIfDayChanged() {
     if (localDateStr() !== state.today) render();
@@ -2772,7 +2615,7 @@
   if (navigator.storage && navigator.storage.persisted) {
     navigator.storage.persisted()
       .then((p) => (p || !navigator.storage.persist ? p : navigator.storage.persist()))
-      .then((p) => { state.persisted = !!p; if (state.view === 'settings') render(); })
+      .then((p) => { state.persisted = !!p; })
       .catch(() => { /* 非対応 */ });
   }
   // オフラインで開けるようにする（http/https で開いたときのみ）
