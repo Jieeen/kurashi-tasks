@@ -13,9 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="家事・消耗品・ルーティン・献立をまとめて管理し、今日やることだけを表示します">
 <title>KURASHI｜暮らしの管理</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
      テーマ（既定はダーク。端末がライト設定ならライト。設定画面で切替可）
@@ -43,7 +40,7 @@
     --tabbar-h: 64px;
     /* 和文：Windows はメイリオ、iPhone・Mac はヒラギノ角ゴ（メイリオは Windows にしか入っていないため） */
     --sans: "Meiryo", "メイリオ", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, "Noto Sans JP", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --mono: var(--sans); /* 英字・数字もメイリオ（iPhone・Mac はヒラギノ）にそろえる */
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
@@ -73,6 +70,7 @@
   body {
     margin: 0;
     font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
     background: var(--bg);
     color: var(--text);
     font-size: 16px;
