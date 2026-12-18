@@ -15,7 +15,7 @@
 <title>KURASHI｜暮らしの管理</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
      テーマ（既定はダーク。端末がライト設定ならライト。設定画面で切替可）
@@ -41,7 +41,8 @@
     --shadow: 0 10px 30px rgba(0, 0, 0, .35);
     --fab-glow: 0 8px 28px rgba(198, 244, 50, .28);
     --tabbar-h: 64px;
-    --sans: "IBM Plex Sans JP", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    /* 和文：Windows はメイリオ、iPhone・Mac はヒラギノ角ゴ（メイリオは Windows にしか入っていないため） */
+    --sans: "Meiryo", "メイリオ", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, "Noto Sans JP", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: light) {
@@ -610,8 +611,8 @@
   /* iPhone のホーム画面アプリで、ページが画面より短いと下のメニューが浮いて見える現象への対策 */
   @media (display-mode: standalone) {
     html { min-height: calc(100% + env(safe-area-inset-top)); }
-    /* ホーム画面アプリでは上の帯の下にゆとりを持たせる */
-    .topbar { padding-top: calc(var(--safe-top) + 22px); }
+    /* ホーム画面アプリでは、iPhone が画面上部にかけるぼかしの範囲を避けて、ヘッダーを下げる */
+    .topbar { padding-top: calc(var(--safe-top) + 56px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
