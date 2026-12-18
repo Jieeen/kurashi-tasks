@@ -90,11 +90,17 @@
   svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ===== ヘッダー ===== */
+  :root { --safe-top: env(safe-area-inset-top, 0px); }
   .topbar {
-    position: sticky; top: 0; z-index: 10;
+    position: relative; z-index: 10;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
-    padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
+    padding: calc(var(--safe-top) + 14px) 20px 14px;
+  }
+  /* 画面最上部（時計・電池の帯）を背景色で塗りつぶし、スクロールした内容が透けて重ならないようにする */
+  .status-shield {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    height: var(--safe-top); background: var(--bg); pointer-events: none;
   }
   .topbar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 10px; }
@@ -604,6 +610,8 @@
   /* iPhone のホーム画面アプリで、ページが画面より短いと下のメニューが浮いて見える現象への対策 */
   @media (display-mode: standalone) {
     html { min-height: calc(100% + env(safe-area-inset-top)); }
+    /* ホーム画面アプリでは上の帯の下にゆとりを持たせる */
+    .topbar { padding-top: calc(var(--safe-top) + 22px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -612,6 +620,7 @@
 </style>
 </head>
 <body>
+<div class="status-shield" aria-hidden="true"></div>
 
 <!-- アイコン定義（絵文字は使わず、線のアイコンで統一） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2582,6 +2591,21 @@
       for (const i of idx) D[COLL[kind]].push(make(TEMPLATES[kind][i]));
     });
   });
+
+  // iPhone のホーム画面アプリで、上部の余白（時計・電池の帯の高さ）が 0 と報告される不具合への保険
+  (function fixSafeTop() {
+    const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (!standalone || !/iPhone|iPod/.test(navigator.userAgent)) return;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const inset = probe.getBoundingClientRect().height;
+    probe.remove();
+    if (inset >= 20) return;
+    const h = Math.max(screen.height, screen.width);
+    const fallback = h >= 852 && h !== 926 ? 59 : h >= 812 ? 47 : 20;
+    document.documentElement.style.setProperty('--safe-top', fallback + 'px');
+  })();
 
   // 日付が変わったら再描画（開きっぱなし対策）
   function refreshIfDayChanged() {
