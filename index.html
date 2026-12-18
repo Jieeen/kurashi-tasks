@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0F0C" id="metaTheme">
-<meta name="description" content="暮らしの周期タスク管理：今日やることだけを表示します">
-<title>くらしの周期タスク</title>
+<meta name="description" content="家事・消耗品・ルーティン・献立をまとめて管理し、今日やることだけを表示します">
+<title>KURASHI｜暮らしの管理</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -397,6 +397,131 @@
     .hero { padding: 26px; }
     .hero-big b { font-size: 76px; }
   }
+  /* =========================================================
+     第2・3段階の追加スタイル
+     ========================================================= */
+  .seg.two { grid-template-columns: repeat(2, 1fr); }
+  .seg.four { grid-template-columns: repeat(4, 1fr); }
+  .seg.four button { font-size: 13px; padding: 0 4px; }
+  #choresSec .seg { margin-bottom: 12px; }
+
+  .sec-head {
+    display: flex; align-items: center; gap: 10px;
+    margin: 24px 2px 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .sec-head .ttl { font-weight: 700; font-size: 14px; flex: 1; }
+  .sec-head .n { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .streak {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    color: var(--ink); background: var(--accent); border-radius: 999px; padding: 2px 9px;
+  }
+
+  /* ルーティン（チェックリスト） */
+  .rt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .rt {
+    display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left;
+  }
+  .rt .box {
+    width: 24px; height: 24px; flex: none; border-radius: 8px; border: 1.5px solid var(--faint);
+    display: grid; place-items: center; transition: background .2s, border-color .2s;
+  }
+  .rt .box svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+  .rt .box svg path { stroke-dasharray: 24; }
+  .rt .nm { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500; line-height: 1.35; word-break: break-word; }
+  .rt .slot { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--faint); }
+  .rt.on { border-color: color-mix(in srgb, var(--accent-strong) 35%, var(--line)); }
+  .rt.on .box { background: var(--accent); border-color: var(--accent); }
+  .rt.on .box svg { opacity: 1; }
+  .rt.on .nm { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent-strong); }
+  .rt.pop .box { animation: pop .3s ease-out; }
+  .rt.pop .box svg path { animation: draw .3s ease-out; }
+  .rt:active { transform: scale(.98); }
+  @keyframes pop { 50% { transform: scale(1.18); } }
+
+  /* 献立カード */
+  .meal-card {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 18px;
+  }
+  .meal-card::after {
+    content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%;
+    border: 18px solid color-mix(in srgb, var(--accent-strong) 10%, transparent); pointer-events: none;
+  }
+  .meal-name { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 4px 0 2px; word-break: break-word; }
+  .meal-meta { font-size: 13px; color: var(--muted); }
+  .meal-meta b { font-family: var(--mono); color: var(--text); font-weight: 600; }
+  .meal-ing { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+  .meal-ing span { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
+  .meal-acts { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+  .linkbtn {
+    border: 0; background: none; padding: 8px 0 0; display: inline-flex; gap: 6px; align-items: center;
+    font-size: 13px; font-weight: 600; color: var(--accent-strong); min-height: 40px;
+  }
+  .linkbtn svg { width: 16px; height: 16px; }
+  .meal-done { display: flex; align-items: center; gap: 12px; }
+  .meal-done .mark {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accent); color: var(--ink);
+    display: grid; place-items: center;
+  }
+  .meal-done .mark svg { width: 22px; height: 22px; stroke-width: 2.6; }
+
+  /* 買い物リストへの導線 */
+  .link-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 18px; min-height: 58px;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left;
+  }
+  .link-row .ttl { flex: 1; font-weight: 700; }
+  .link-row b { font-family: var(--mono); font-size: 18px; font-weight: 600; }
+  .link-row svg { width: 18px; height: 18px; color: var(--muted); }
+
+  /* 買い物リスト */
+  .quick { display: flex; gap: 8px; margin-bottom: 4px; }
+  .quick input {
+    flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--surface); font-size: 16px; outline: none;
+  }
+  .quick input:focus { border-color: var(--accent-strong); }
+  .k-shop { --k: var(--soon); }
+  .row.checked .chk { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .row.checked .row-title { color: var(--muted); text-decoration: line-through; }
+  .row.no-meter { padding-bottom: 14px; }
+  .list-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .list-acts .btn { flex: 1; min-width: 140px; }
+
+  /* タブのバッジ */
+  .tab-badge {
+    position: absolute; top: 7px; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 9px; background: var(--accent); color: var(--ink);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; line-height: 18px; text-align: center;
+  }
+
+  /* 追加メニュー */
+  .chooser { display: grid; gap: 8px; }
+  .chooser button {
+    display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--bg); text-align: left;
+  }
+  .chooser .ci {
+    width: 42px; height: 42px; flex: none; border-radius: 13px; background: var(--surface-2);
+    display: grid; place-items: center; color: var(--accent-strong);
+  }
+  .chooser b { display: block; font-size: 16px; }
+  .chooser small { display: block; font-size: 12px; color: var(--muted); }
+  .chooser button:active { transform: scale(.98); }
+
+  .field textarea {
+    width: 100%; min-height: 110px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); font-size: 16px; outline: none; line-height: 1.6;
+  }
+  .field textarea:focus { border-color: var(--accent-strong); }
+  .chips.wd .chip { min-width: 44px; padding: 6px 10px; }
+  .form-note { font-size: 12.5px; color: var(--muted); margin: -4px 0 16px; }
+
+  .clear-box.fresh .stamp { animation: stamp .45s cubic-bezier(.2, 1.6, .4, 1); }
+  .clear-box .stamp { animation: none; }
+  .tabbar button { font-size: 10.5px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -407,12 +532,17 @@
 <!-- アイコン定義（絵文字は使わず、線のアイコンで統一） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 10.5h10.4L20.5 7.5H6.6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 8c0-1.4 1-1.8 1-3.2M12 8c0-1.4 1-1.8 1-3.2M15.5 8c0-1.4 1-1.8 1-3.2"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-routine" viewBox="0 0 24 24"><path d="M4 7.5l2 2 3.5-3.5M4 16l2 2 3.5-3.5M13 8h7M13 16.5h7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h12M13 7l5 5-5 5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
 </svg>
 
@@ -423,7 +553,7 @@
         <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="41 12.4" transform="rotate(-70 12 12)"/>
         <circle cx="12" cy="12" r="2.6" fill="var(--accent-strong)"/>
       </svg>
-      <span class="brand-name">KURASHI</span><span class="brand-sub">周期タスク</span>
+      <span class="brand-name">KURASHI</span><span class="brand-sub">暮らしの管理</span>
     </div>
     <span class="date" id="todayLabel"></span>
   </div>
@@ -446,17 +576,41 @@
       <div>
         <div class="eyebrow" id="heroEyebrow">Today · 残り</div>
         <div class="hero-big"><b id="sumCount">0</b><span>件</span></div>
-        <div class="hero-sub">目安 <b id="sumMinutes">0</b> 分　·　完了 <b id="doneCount">0</b></div>
+        <div class="hero-sub">家事の目安 <b id="sumMinutes">0</b> 分　·　完了 <b id="doneCount">0</b></div>
       </div>
     </div>
 
-    <div class="seg" id="filterSeg" role="group" aria-label="所要時間で絞り込み">
-      <button data-filter="all" class="active">すべて <span class="n" id="cntAll">0</span></button>
-      <button data-filter="10">10分以内 <span class="n" id="cnt10">0</span></button>
-      <button data-filter="30">30分以内 <span class="n" id="cnt30">0</span></button>
+    <div class="state" id="todayEmpty" hidden>
+      <div class="big">まだ何も登録されていません</div>
+      <p>右下の ＋ から追加するか、おすすめ項目をまとめて登録できます。</p>
+      <button class="btn primary" data-act="goto-settings">おすすめ項目を見る</button>
     </div>
 
-    <div id="todayList"></div>
+    <div class="state clear-box" id="clearBox" hidden></div>
+
+    <div id="routineSec" hidden>
+      <div class="sec-head"><span class="eyebrow">Routine</span><span class="ttl">ルーティン</span><span class="streak" id="streak" hidden></span><span class="n" id="rtCount"></span></div>
+      <div class="rt-grid" id="rtGrid"></div>
+    </div>
+
+    <div id="choresSec" hidden>
+      <div class="sec-head"><span class="eyebrow">Chores</span><span class="ttl">家事・消耗品の交換</span><span class="n" id="choresCount"></span></div>
+      <div class="seg" id="filterSeg" role="group" aria-label="所要時間で絞り込み">
+        <button data-filter="all" class="active">すべて <span class="n" id="cntAll">0</span></button>
+        <button data-filter="10">10分以内 <span class="n" id="cnt10">0</span></button>
+        <button data-filter="30">30分以内 <span class="n" id="cnt30">0</span></button>
+      </div>
+      <div id="todayList"></div>
+    </div>
+
+    <div id="mealSec" hidden>
+      <div class="sec-head"><span class="eyebrow">Dinner</span><span class="ttl">今日の献立</span></div>
+      <div id="mealToday"></div>
+    </div>
+
+    <button class="link-row" id="shopLink" data-act="goto" data-view="shop" hidden>
+      <span class="eyebrow">Shop</span><span class="ttl">買い物リスト</span><b id="shopLinkCount">0</b><span>件</span><svg class="ico"><use href="#i-right"/></svg>
+    </button>
 
     <details class="sec" id="soonFold">
       <summary><span class="eyebrow">Next</span><span class="ttl">もうすぐ・明日に回したもの</span><span class="n" id="soonCount">0</span><svg class="ico"><use href="#i-chev"/></svg></summary>
@@ -468,13 +622,31 @@
     </details>
   </section>
 
-  <!-- ========== 一覧 ========== -->
-  <section id="view-list" class="view" hidden>
+  <!-- ========== 家事（周期・ルーティン） ========== -->
+  <section id="view-chores" class="view" hidden>
+    <div class="seg two" id="choresSeg">
+      <button data-sub="cycle" class="active">周期の家事 <span class="n" id="cntCycle">0</span></button>
+      <button data-sub="routine">ルーティン <span class="n" id="cntRoutine">0</span></button>
+    </div>
     <div class="search-wrap">
       <svg class="ico"><use href="#i-search"/></svg>
       <input type="search" id="search" class="search" placeholder="名前・カテゴリで検索" autocomplete="off">
     </div>
-    <div id="listBody"></div>
+    <div id="choresBody"></div>
+  </section>
+
+  <!-- ========== 買い物（リスト・ストック） ========== -->
+  <section id="view-shop" class="view" hidden>
+    <div class="seg two" id="shopSeg">
+      <button data-sub="list" class="active">買い物リスト <span class="n" id="cntShop">0</span></button>
+      <button data-sub="stock">消耗品ストック <span class="n" id="cntStock">0</span></button>
+    </div>
+    <div id="shopBody"></div>
+  </section>
+
+  <!-- ========== ごはん（献立） ========== -->
+  <section id="view-meals" class="view" hidden>
+    <div id="mealsBody"></div>
   </section>
 
   <!-- ========== 設定 ========== -->
@@ -491,8 +663,14 @@
 
     <div class="panel">
       <div class="eyebrow">02 / Templates</div>
-      <h2>テンプレートから追加</h2>
-      <p>おすすめの項目をまとめて登録できます。追加直後は「未記録」となり、今日やることの最後に並びます。最近やったものは「完了」を押すか、一覧から日付を直してください。</p>
+      <h2>おすすめ項目から追加</h2>
+      <div class="seg four" id="tplSeg">
+        <button data-tpl-kind="task" class="active">家事</button>
+        <button data-tpl-kind="routine">ルーティン</button>
+        <button data-tpl-kind="stock">消耗品</button>
+        <button data-tpl-kind="meal">献立</button>
+      </div>
+      <p id="tplNote"></p>
       <div id="tplList"></div>
       <div class="acts"><button class="btn primary" id="tplAddBtn">選んだ項目を追加</button></div>
     </div>
@@ -508,88 +686,35 @@
     <div class="panel">
       <div class="eyebrow">04 / Restore</div>
       <h2>読み込み</h2>
-      <p>バックアップの文字列を貼り付けて読み込みます。<strong>今のデータはすべて置き換わります。</strong></p>
-      <textarea id="importText" placeholder='{"version":1,"tasks":[...]}'></textarea>
+      <p>バックアップの文字列を貼り付けて読み込みます。<strong>今のデータはすべて置き換わります。</strong>以前の版のバックアップも読み込めます。</p>
+      <textarea id="importText" placeholder='{"version":2,"tasks":[...]}'></textarea>
       <div class="acts"><button class="btn danger" id="importBtn">読み込んで置き換える</button></div>
     </div>
 
     <div class="panel">
       <div class="eyebrow">05 / About</div>
       <h2>このアプリについて</h2>
-      <p>「前回やった日から◯日」で次の予定日を計算します。期限を過ぎたもの・今日のもの・未記録のものが「今日」に表示されます。</p>
+      <p>家事は「前回やった日から◯日」、消耗品は「1個が何日もつか」で次の予定を計算します。消耗品は交換するたびに実際の日数を記録し、目安を自動で調整します。</p>
       <p class="mono" id="statsLine" style="margin:0"></p>
     </div>
   </section>
 </main>
 
-<button class="fab" id="fab" aria-label="タスクを追加"><svg class="ico"><use href="#i-plus"/></svg></button>
+<button class="fab" id="fab" aria-label="追加"><svg class="ico"><use href="#i-plus"/></svg></button>
 
 <nav class="tabbar">
-  <div class="tabbar-in" id="tabbar">
+  <div class="tabbar-in" id="tabbar" style="grid-template-columns:repeat(5,1fr)">
     <button data-view="today" class="active"><svg class="ico"><use href="#i-today"/></svg>今日</button>
-    <button data-view="list"><svg class="ico"><use href="#i-list"/></svg>一覧</button>
+    <button data-view="chores"><svg class="ico"><use href="#i-cycle"/></svg>家事</button>
+    <button data-view="shop"><svg class="ico"><use href="#i-cart"/></svg>買い物<span class="tab-badge" id="shopBadge" hidden></span></button>
+    <button data-view="meals"><svg class="ico"><use href="#i-bowl"/></svg>ごはん</button>
     <button data-view="settings"><svg class="ico"><use href="#i-gear"/></svg>設定</button>
   </div>
 </nav>
 
-<!-- ========== 追加・編集フォーム ========== -->
+<!-- 追加・編集シート（中身は種類に応じて組み立てる） -->
 <div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
-    <div class="sheet-head">
-      <h2 id="formTitle">タスクを追加</h2>
-      <span class="eyebrow" id="formEyebrow">New</span>
-    </div>
-    <form id="taskForm" novalidate>
-      <div class="form-error" id="formError" hidden></div>
-
-      <div class="field">
-        <label for="fName"><span class="eyebrow">Name</span>名前</label>
-        <input type="text" id="fName" maxlength="50" placeholder="例：お風呂掃除" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="fCatSel"><span class="eyebrow">Tag</span>カテゴリ</label>
-        <select id="fCatSel"></select>
-        <input type="text" id="fCatNew" maxlength="30" placeholder="新しいカテゴリ名" style="margin-top:8px" hidden autocomplete="off">
-      </div>
-
-      <div class="field">
-        <div class="label"><span class="eyebrow">Cycle</span>周期</div>
-        <div class="chips" id="cycleChips"></div>
-        <div class="inline">
-          <input type="number" id="fCycle" min="1" max="3650" inputmode="numeric">
-          <span class="unit">日ごと</span>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="fLast"><span class="eyebrow">Last</span>前回実施日</label>
-        <div class="inline">
-          <input type="date" id="fLast">
-          <button type="button" class="btn-text" id="lastTodayBtn">今日</button>
-          <button type="button" class="btn-text" id="lastClearBtn">未記録</button>
-        </div>
-        <div class="hint">空欄（未記録）の場合は「今日やること」に表示されます。</div>
-      </div>
-
-      <div class="field">
-        <div class="label"><span class="eyebrow">Time</span>所要時間の目安</div>
-        <div class="chips" id="minChips"></div>
-        <div class="inline">
-          <input type="number" id="fMin" min="0" max="999" inputmode="numeric">
-          <span class="unit">分</span>
-        </div>
-      </div>
-
-      <div class="sheet-actions">
-        <button type="button" class="btn" id="cancelBtn">キャンセル</button>
-        <button type="submit" class="btn primary">保存する</button>
-      </div>
-      <div class="sheet-delete" id="deleteWrap" hidden>
-        <button type="button" class="btn danger" id="deleteBtn">このタスクを削除</button>
-      </div>
-    </form>
-  </div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 </div>
 
 <div class="toast" id="toast" hidden role="status" aria-live="polite">
@@ -601,61 +726,121 @@
 (() => {
   'use strict';
 
-  // ===== 定数 =====
-  const STORE_KEY = 'kurashi.tasks.v1';
+  // =========================================================
+  // 定数
+  // =========================================================
+  const KEY_V2 = 'kurashi.data.v2';
+  const KEY_V1 = 'kurashi.tasks.v1'; // 第1段階の保存先（移行元。消さずに残す）
   const THEME_KEY = 'kurashi.theme';
-  const DATA_VERSION = 1;
-  const DEFAULT_CATEGORIES = ['掃除', '洗濯', 'キッチン', '日用品'];
+  const DATA_VERSION = 2;
+  const VIEWS = ['today', 'chores', 'shop', 'meals', 'settings'];
+
+  const TASK_CATS = ['掃除', '洗濯', 'キッチン', '日用品'];
+  const STOCK_CATS = ['日用品', '洗剤', '衛生用品', 'キッチン'];
+  const GENRES = ['肉料理', '魚料理', '丼・ごはん', '麺', '鍋・汁物'];
   const CYCLE_PRESETS = [
-    { days: 1, label: '毎日' },
-    { days: 3, label: '3日' },
-    { days: 7, label: '1週間' },
-    { days: 14, label: '2週間' },
-    { days: 30, label: '1か月' },
-    { days: 90, label: '3か月' },
+    { days: 1, label: '毎日' }, { days: 3, label: '3日' }, { days: 7, label: '1週間' },
+    { days: 14, label: '2週間' }, { days: 30, label: '1か月' }, { days: 90, label: '3か月' },
   ];
-  const MIN_PRESETS = [5, 10, 15, 30, 60];
-  const TEMPLATES = [
-    { name: 'お風呂掃除', category: '掃除', cycle: 7, minutes: 15 },
-    { name: 'トイレ掃除', category: '掃除', cycle: 7, minutes: 10 },
-    { name: '掃除機がけ', category: '掃除', cycle: 3, minutes: 15 },
-    { name: 'キッチンの排水口', category: 'キッチン', cycle: 7, minutes: 5 },
-    { name: 'シーツ・枕カバーの洗濯', category: '洗濯', cycle: 14, minutes: 10 },
-    { name: '洗濯槽の掃除', category: '洗濯', cycle: 30, minutes: 10 },
-    { name: '冷蔵庫の整理', category: 'キッチン', cycle: 14, minutes: 15 },
-    { name: '換気扇の掃除', category: '掃除', cycle: 90, minutes: 30 },
-    { name: 'エアコンのフィルター掃除', category: '掃除', cycle: 30, minutes: 15 },
-    { name: '歯ブラシの交換', category: '日用品', cycle: 30, minutes: 1 },
+  const SLOTS = [
+    { v: 'morning', label: '朝', en: 'AM' },
+    { v: 'noon', label: '昼', en: 'NOON' },
+    { v: 'evening', label: '夜', en: 'PM' },
+    { v: 'bed', label: '寝る前', en: 'BED' },
+    { v: 'any', label: 'いつでも', en: 'ANY' },
   ];
   const WEEK_JA = ['日', '月', '火', '水', '木', '金', '土'];
   const WEEK_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   const RING_LEN = 2 * Math.PI * 42;
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ===== 状態 =====
+  const TEMPLATES = {
+    task: [
+      { name: 'お風呂掃除', category: '掃除', cycle: 7, minutes: 15 },
+      { name: 'トイレ掃除', category: '掃除', cycle: 7, minutes: 10 },
+      { name: '掃除機がけ', category: '掃除', cycle: 3, minutes: 15 },
+      { name: 'キッチンの排水口', category: 'キッチン', cycle: 7, minutes: 5 },
+      { name: 'シーツ・枕カバーの洗濯', category: '洗濯', cycle: 14, minutes: 10 },
+      { name: '洗濯槽の掃除', category: '洗濯', cycle: 30, minutes: 10 },
+      { name: '冷蔵庫の整理', category: 'キッチン', cycle: 14, minutes: 15 },
+      { name: '換気扇の掃除', category: '掃除', cycle: 90, minutes: 30 },
+      { name: 'エアコンのフィルター掃除', category: '掃除', cycle: 30, minutes: 15 },
+      { name: '歯ブラシの交換', category: '日用品', cycle: 30, minutes: 1 },
+    ],
+    routine: [
+      { name: '歯磨き（朝）', slot: 'morning' },
+      { name: '洗顔', slot: 'morning' },
+      { name: 'ベッドを整える', slot: 'morning' },
+      { name: '食器を洗う', slot: 'evening' },
+      { name: 'シンクを空にする', slot: 'evening' },
+      { name: '明日の準備', slot: 'bed' },
+      { name: '歯磨き（夜）', slot: 'bed' },
+    ],
+    stock: [
+      { name: 'トイレットペーパー（1パック）', category: '日用品', days: 30 },
+      { name: 'ティッシュ（1箱）', category: '日用品', days: 14 },
+      { name: '食器用洗剤', category: '洗剤', days: 45 },
+      { name: '洗濯用洗剤', category: '洗剤', days: 30 },
+      { name: 'シャンプー', category: '衛生用品', days: 60 },
+      { name: 'ボディソープ', category: '衛生用品', days: 60 },
+      { name: '歯磨き粉', category: '衛生用品', days: 30 },
+      { name: 'ハンドソープ', category: '衛生用品', days: 45 },
+      { name: 'ゴミ袋（1パック）', category: 'キッチン', days: 30 },
+      { name: 'キッチンペーパー', category: 'キッチン', days: 30 },
+    ],
+    meal: [
+      { name: 'カレーライス', genre: '丼・ごはん', ingredients: ['玉ねぎ', 'にんじん', 'じゃがいも', '豚肉', 'カレールー'] },
+      { name: '豚の生姜焼き', genre: '肉料理', ingredients: ['豚ロース', '玉ねぎ', 'しょうが', 'キャベツ'] },
+      { name: '親子丼', genre: '丼・ごはん', ingredients: ['鶏もも肉', '玉ねぎ', '卵', '三つ葉'] },
+      { name: '鮭の塩焼き', genre: '魚料理', ingredients: ['鮭', '大根'] },
+      { name: '焼きそば', genre: '麺', ingredients: ['焼きそば麺', '豚こま肉', 'キャベツ', 'もやし'] },
+      { name: '寄せ鍋', genre: '鍋・汁物', ingredients: ['白菜', '鶏もも肉', '豆腐', 'きのこ', '長ねぎ'] },
+      { name: 'ハンバーグ', genre: '肉料理', ingredients: ['合いびき肉', '玉ねぎ', 'パン粉', '卵'] },
+      { name: '肉じゃが', genre: '肉料理', ingredients: ['牛こま肉', 'じゃがいも', '玉ねぎ', 'にんじん', 'しらたき'] },
+      { name: 'ナポリタン', genre: '麺', ingredients: ['スパゲッティ', 'ウインナー', 'ピーマン', '玉ねぎ', 'ケチャップ'] },
+      { name: '麻婆豆腐', genre: '肉料理', ingredients: ['豆腐', 'ひき肉', '長ねぎ', '麻婆豆腐の素'] },
+    ],
+  };
+  const TPL_NOTE = {
+    task: '追加直後は「未記録」となり、今日やることの最後に並びます。最近やったものは「完了」を押すか、日付を直してください。',
+    routine: '毎日のチェックリストです。曜日の指定はあとから編集できます。',
+    stock: '在庫数 0・今日から使い始めた扱いで追加します。手元の在庫数や日数は「買い物 → 消耗品ストック」で調整してください。',
+    meal: '材料つきで追加します。材料はあとから自由に編集できます。',
+  };
+
+  // =========================================================
+  // 状態
+  // =========================================================
+  const emptyData = () => ({ tasks: [], routines: [], routineLog: {}, stocks: [], shopping: [], meals: [], mealDay: { date: '', skip: [] } });
   const state = {
-    tasks: [],
+    D: emptyData(),
     view: 'today',
+    choresTab: 'cycle',
+    shopTab: 'list',
+    tplKind: 'task',
     filter: 'all',
     search: '',
-    editingId: null,
     today: '',
     soonOpen: false,
     doneOpen: false,
+    justToggled: null,
+    freshClear: false,
   };
 
-  // ===== ユーティリティ =====
+  // =========================================================
+  // ユーティリティ
+  // =========================================================
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
   // ユーザー入力を画面に出すときは必ずエスケープ（HTML として解釈させない）
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (name) => `<svg class="ico"><use href="#i-${name}"/></svg>`;
+  const byName = (a, b) => a.name.localeCompare(b.name, 'ja');
 
   function uid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   }
-
   // 日付は "YYYY-MM-DD"（端末のローカル日付）で扱う
   function localDateStr(d = new Date()) {
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -675,6 +860,7 @@
     const dt = new Date(Date.UTC(y, m - 1, d + n));
     return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
   }
+  const diffDays = (a, b) => toDayNum(a) - toDayNum(b);
   function weekday(s) {
     const [y, m, d] = s.split('-').map(Number);
     return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
@@ -688,11 +874,728 @@
     if (p) return c === 1 ? '毎日' : p.label + 'ごと';
     return c + '日ごと';
   }
+  const slotOf = (v) => SLOTS.find((s) => s.v === v) || SLOTS[SLOTS.length - 1];
+  function daysLabel(days) {
+    if (!days.length) return '毎日';
+    const k = days.join(',');
+    if (k === '1,2,3,4,5') return '平日';
+    if (k === '0,6') return '週末';
+    return days.map((d) => WEEK_JA[d]).join('・');
+  }
   function vibrate() {
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) { /* 非対応端末は無視 */ }
   }
+  function splitList(s) {
+    return String(s || '').split(/[\n,、，]/).map((x) => x.trim().slice(0, 30)).filter(Boolean).slice(0, 30);
+  }
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (__) { /* noop */ }
+      ta.remove();
+      return ok;
+    }
+  }
 
-  // ===== テーマ =====
+  // =========================================================
+  // データの読み込み・保存（外部から来たデータは必ず形をそろえる）
+  // =========================================================
+  const str = (v, max) => String(v ?? '').trim().slice(0, max);
+  function intIn(v, min, max, def) {
+    if (v === null || v === undefined || v === '') return def;
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) && n >= min && n <= max ? n : def;
+  }
+  const dateOr = (v, def = null) => (isDateStr(v) ? v : def);
+  const idOf = (o) => (typeof o.id === 'string' && o.id ? o.id.slice(0, 64) : uid());
+  const isObj = (o) => o && typeof o === 'object';
+
+  function nTask(o) {
+    if (!isObj(o)) return null;
+    const name = str(o.name, 50);
+    const cycle = intIn(o.cycle, 1, 3650, null);
+    if (!name || cycle === null) return null;
+    return {
+      id: idOf(o), type: 'cycle', name, category: str(o.category, 30) || '未分類', cycle,
+      last: dateOr(o.last), minutes: intIn(o.minutes, 0, 999, null), snooze: dateOr(o.snooze),
+    };
+  }
+  function nRoutine(o) {
+    if (!isObj(o)) return null;
+    const name = str(o.name, 50);
+    if (!name) return null;
+    const days = Array.isArray(o.days)
+      ? [...new Set(o.days.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort()
+      : [];
+    return {
+      id: idOf(o), name, slot: SLOTS.some((s) => s.v === o.slot) ? o.slot : 'any',
+      days: days.length === 7 ? [] : days, created: dateOr(o.created, '2000-01-01'),
+    };
+  }
+  function nStock(o) {
+    if (!isObj(o)) return null;
+    const name = str(o.name, 50);
+    const days = intIn(o.days, 1, 3650, null);
+    if (!name || days === null) return null;
+    return {
+      id: idOf(o), name, category: str(o.category, 30) || '未分類', days,
+      stock: intIn(o.stock, 0, 999, 0), opened: dateOr(o.opened, localDateStr()),
+      lead: intIn(o.lead, 0, 365, 7), buyQty: intIn(o.buyQty, 1, 99, 1),
+      history: Array.isArray(o.history) ? o.history.map((n) => intIn(n, 1, 3650, null)).filter((n) => n !== null).slice(-5) : [],
+      snooze: dateOr(o.snooze), lastReplaced: dateOr(o.lastReplaced),
+    };
+  }
+  function nShop(o) {
+    if (!isObj(o)) return null;
+    const name = str(o.name, 50);
+    if (!name) return null;
+    return {
+      id: idOf(o), name, qty: str(o.qty, 30), done: !!o.done, doneAt: dateOr(o.doneAt),
+      source: o.source === 'meal' ? 'meal' : 'manual',
+    };
+  }
+  function nMeal(o) {
+    if (!isObj(o)) return null;
+    const name = str(o.name, 50);
+    if (!name) return null;
+    const ing = Array.isArray(o.ingredients) ? o.ingredients.map((x) => str(x, 30)).filter(Boolean).slice(0, 30) : splitList(o.ingredients);
+    return { id: idOf(o), name, genre: str(o.genre, 30) || 'その他', ingredients: ing, last: dateOr(o.last) };
+  }
+  function normList(arr, fn) {
+    const seen = new Set();
+    const out = [];
+    for (const o of Array.isArray(arr) ? arr : []) {
+      const x = fn(o);
+      if (!x) continue;
+      if (seen.has(x.id)) x.id = uid();
+      seen.add(x.id);
+      out.push(x);
+    }
+    return out;
+  }
+  // 第1段階の形式（{tasks:[...]} や配列）も受け付ける
+  function normalizeData(raw) {
+    const src = Array.isArray(raw) ? { tasks: raw } : raw;
+    const keys = ['tasks', 'routines', 'stocks', 'shopping', 'meals'];
+    if (!isObj(src) || !keys.some((k) => Array.isArray(src[k]))) throw new Error('形式が正しくありません');
+    const log = {};
+    if (isObj(src.routineLog)) {
+      for (const [d, ids] of Object.entries(src.routineLog)) {
+        if (isDateStr(d) && Array.isArray(ids)) log[d] = ids.filter((x) => typeof x === 'string').slice(0, 300);
+      }
+    }
+    const md = isObj(src.mealDay)
+      ? { date: dateOr(src.mealDay.date, ''), skip: Array.isArray(src.mealDay.skip) ? src.mealDay.skip.filter((x) => typeof x === 'string') : [] }
+      : { date: '', skip: [] };
+    return {
+      tasks: normList(src.tasks, nTask),
+      routines: normList(src.routines, nRoutine),
+      routineLog: log,
+      stocks: normList(src.stocks, nStock),
+      shopping: normList(src.shopping, nShop),
+      meals: normList(src.meals, nMeal),
+      mealDay: md,
+    };
+  }
+
+  function save() {
+    const D = state.D;
+    const cutoff = addDays(localDateStr(), -120); // ルーティンの記録は直近120日分だけ残す
+    for (const d of Object.keys(D.routineLog)) {
+      if (d < cutoff || D.routineLog[d].length === 0) delete D.routineLog[d];
+    }
+    try {
+      localStorage.setItem(KEY_V2, JSON.stringify({ version: DATA_VERSION, ...D }));
+    } catch (e) {
+      $('storageWarn').hidden = false;
+    }
+  }
+  function load() {
+    try {
+      const v2 = localStorage.getItem(KEY_V2);
+      if (v2) return { data: normalizeData(JSON.parse(v2)), migrated: false };
+      const v1 = localStorage.getItem(KEY_V1);
+      if (v1) return { data: normalizeData(JSON.parse(v1)), migrated: true };
+    } catch (e) {
+      $('storageWarn').hidden = false;
+    }
+    return { data: emptyData(), migrated: false };
+  }
+
+  // 変更を加えて保存し、「元に戻す」で変更前に戻せるようにする
+  function commit(msg, fn) {
+    const snap = JSON.stringify(state.D);
+    fn(state.D);
+    save();
+    render();
+    if (msg) {
+      showToast(msg, () => {
+        state.D = normalizeData(JSON.parse(snap));
+        save();
+        render();
+      });
+    }
+  }
+
+  // =========================================================
+  // 判定：周期の家事
+  // =========================================================
+  // kind: over(超過) / today(今日) / soon(1〜2日) / ok(余裕) / new(未記録)
+  function taskStatus(t) {
+    const today = state.today;
+    const snoozed = !!(t.snooze && t.snooze > today);
+    if (!t.last) return { kind: 'new', remaining: null, ratio: -1, due: null, snoozed };
+    const elapsed = diffDays(today, t.last);
+    const remaining = t.cycle - elapsed;
+    let kind;
+    if (remaining < 0) kind = 'over';
+    else if (remaining === 0) kind = 'today';
+    else if (remaining <= 2) kind = 'soon';
+    else kind = 'ok';
+    return { kind, remaining, ratio: elapsed / t.cycle, due: addDays(t.last, t.cycle), snoozed };
+  }
+  function taskStatusText(st) {
+    if (st.snoozed) return '明日へ';
+    switch (st.kind) {
+      case 'over': return `${-st.remaining}日超過`;
+      case 'today': return '今日';
+      case 'soon':
+      case 'ok': return `あと${st.remaining}日`;
+      default: return '未記録';
+    }
+  }
+
+  // =========================================================
+  // 判定：消耗品
+  // =========================================================
+  // curLeft：今使っているものの残り日数 / totalLeft：在庫も含めて全部なくなるまでの日数
+  function stockInfo(s) {
+    const used = diffDays(state.today, s.opened);
+    const curLeft = s.days - used;
+    const totalLeft = curLeft + s.days * s.stock;
+    return {
+      used, curLeft, totalLeft,
+      ratio: used / s.days,
+      replace: curLeft <= 0,
+      buy: totalLeft <= s.lead,
+      snoozed: !!(s.snooze && s.snooze > state.today),
+      nextSwap: addDays(s.opened, s.days),
+    };
+  }
+  const autoShop = () => state.D.stocks
+    .map((s) => ({ s, si: stockInfo(s) }))
+    .filter((x) => x.si.buy)
+    .sort((a, b) => a.si.totalLeft - b.si.totalLeft);
+  const shopCount = () => autoShop().length + state.D.shopping.filter((x) => !x.done).length;
+
+  // =========================================================
+  // 判定：ルーティン
+  // =========================================================
+  const slotIndex = (v) => SLOTS.findIndex((s) => s.v === v);
+  const isScheduled = (r, d) => r.created <= d && (r.days.length === 0 || r.days.includes(weekday(d)));
+  const routinesOn = (d) => state.D.routines.filter((r) => isScheduled(r, d)).sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot));
+  const doneSetOn = (d) => new Set(state.D.routineLog[d] || []);
+  // その日の予定がすべて済んだか（予定なしの日は null）
+  function dayComplete(d) {
+    const list = routinesOn(d);
+    if (!list.length) return null;
+    const done = doneSetOn(d);
+    return list.every((r) => done.has(r.id));
+  }
+  // 連続達成日数（今日が未完了でも、昨日までの連続は途切れない扱い）
+  function routineStreak() {
+    const R = state.D.routines;
+    if (!R.length) return 0;
+    const first = R.reduce((m, r) => (r.created < m ? r.created : m), '9999-12-31');
+    let n = dayComplete(state.today) === true ? 1 : 0;
+    let d = addDays(state.today, -1);
+    for (let i = 0; i < 400 && d >= first; i++) {
+      const c = dayComplete(d);
+      if (c === false) break;
+      if (c === true) n++;
+      d = addDays(d, -1);
+    }
+    return n;
+  }
+
+  // =========================================================
+  // 判定：献立
+  // =========================================================
+  const daysSince = (d) => (d ? diffDays(state.today, d) : null);
+  const cookedToday = () => state.D.meals.find((m) => m.last === state.today);
+  // 前回から日が空いている順。直前に作ったものと同じジャンルは少し後ろに回す
+  function mealSuggestion() {
+    const D = state.D;
+    if (!D.meals.length) return null;
+    if (D.mealDay.date !== state.today) D.mealDay = { date: state.today, skip: [] };
+    const recent = D.meals.filter((m) => m.last && m.last < state.today).sort((a, b) => (a.last < b.last ? 1 : -1))[0];
+    const score = (m) => {
+      const ds = daysSince(m.last);
+      let s = ds === null ? 10000 : ds;
+      if (recent && m.genre === recent.genre && m.id !== recent.id) s -= 4;
+      return s;
+    };
+    let cands = D.meals.filter((m) => !D.mealDay.skip.includes(m.id));
+    if (!cands.length) {
+      D.mealDay.skip = [];
+      cands = D.meals.slice();
+    }
+    return cands.sort((a, b) => score(b) - score(a) || byName(a, b))[0];
+  }
+
+  // =========================================================
+  // 今日の画面のデータ
+  // =========================================================
+  function todayModel() {
+    const D = state.D, today = state.today;
+    const due = [], soon = [], done = [];
+    for (const t of D.tasks) {
+      const st = taskStatus(t);
+      const e = { kind: 'task', item: t, ratio: st.ratio };
+      if (t.last === today && !st.snoozed) { done.push(e); continue; }
+      if (st.snoozed) { soon.push(e); continue; }
+      if (st.kind === 'over' || st.kind === 'today' || st.kind === 'new') due.push(e);
+      else if (st.kind === 'soon') soon.push(e);
+    }
+    for (const s of D.stocks) {
+      const si = stockInfo(s);
+      const e = { kind: 'stock', item: s, ratio: si.ratio };
+      if (s.lastReplaced === today && !si.snoozed) { done.push(e); continue; }
+      if (si.snoozed) { soon.push(e); continue; }
+      if (si.replace) due.push(e);
+      else if (si.curLeft <= 2) soon.push(e);
+    }
+    const prio = (a, b) => (b.ratio - a.ratio) || byName(a.item, b.item);
+    due.sort(prio);
+    soon.sort(prio);
+    done.sort((a, b) => byName(a.item, b.item));
+    const rts = routinesOn(today);
+    const rdone = doneSetOn(today);
+    const rDoneCount = rts.filter((r) => rdone.has(r.id)).length;
+    const remaining = due.length + (rts.length - rDoneCount);
+    return { due, soon, done, rts, rdone, rDoneCount, remaining };
+  }
+  function passFilter(e, f = state.filter) {
+    if (f === 'all' || e.kind === 'stock') return true; // 消耗品の交換は短時間で終わるので常に表示
+    return e.item.minutes !== null && e.item.minutes <= Number(f);
+  }
+
+  // =========================================================
+  // 描画部品
+  // =========================================================
+  function rowHTML({ id, editKind, k, title, meta, acts = '', ratio = null, cls = '' }) {
+    const w = ratio === null ? null : Math.max(0, Math.min(1, ratio)) * 100;
+    return `<article class="row ${k} ${cls} ${w === null ? 'no-meter' : ''}">
+      <span class="led"></span>
+      <button class="row-main" data-act="edit" data-kind="${editKind}" data-id="${esc(id)}" aria-label="${esc(title)}を編集">
+        <span class="row-title">${esc(title)}</span>
+        <span class="row-meta">${meta}</span>
+      </button>
+      <div class="row-acts">${acts}</div>
+      ${w === null ? '' : `<span class="meter"><i style="width:${w.toFixed(1)}%"></i></span>`}
+    </article>`;
+  }
+  const chkBtn = (act, kind, id, label) =>
+    `<button class="chk" data-act="${act}" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(label)}">${icon('check')}</button>`;
+  const subBtn = (act, kind, id, text, label, withArrow = false) =>
+    `<button class="snz" data-act="${act}" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(label)}">${esc(text)}${withArrow ? icon('next') : ''}</button>`;
+
+  // 今日の画面の1行（家事 or 消耗品の交換）
+  function entryRow(e, mode) {
+    if (e.kind === 'stock') {
+      const s = e.item, si = stockInfo(s);
+      let k, label, acts = '';
+      if (mode === 'done') { k = 'k-done'; label = '交換済み'; }
+      else if (si.snoozed) { k = 'k-snoozed'; label = '明日へ'; }
+      else if (si.replace) { k = 'k-today'; label = '交換時期'; }
+      else { k = 'k-soon'; label = `あと${si.curLeft}日`; }
+      if (mode === 'due') {
+        acts = subBtn('snooze', 'stock', s.id, 'まだある', `${s.name}はまだある（明日また表示）`, true) +
+               chkBtn('done', 'stock', s.id, `${s.name}を交換した`);
+      } else if (mode === 'soon') {
+        acts = (si.snoozed ? subBtn('unsnooze', 'stock', s.id, '今日やる', `${s.name}を今日に戻す`) : '') +
+               chkBtn('done', 'stock', s.id, `${s.name}を交換した`);
+      }
+      const meta = mode === 'done'
+        ? `<span class="st">${label}</span><span>次の目安 ${esc(fmtMD(si.nextSwap))}</span><span>在庫 ${s.stock}個</span>`
+        : `<span class="st">${label}</span><span>消耗品</span><span class="num">在庫 ${s.stock}個</span>`;
+      return rowHTML({ id: s.id, editKind: 'stock', k, title: s.name, meta, acts, ratio: mode === 'done' ? null : si.ratio });
+    }
+    const t = e.item, st = taskStatus(t);
+    const k = mode === 'done' ? 'k-done' : (st.snoozed ? 'k-snoozed' : 'k-' + st.kind);
+    let acts = '';
+    if (mode === 'due') {
+      acts = subBtn('snooze', 'task', t.id, '明日', `${t.name}を明日に回す`, true) + chkBtn('done', 'task', t.id, `${t.name}を完了`);
+    } else if (mode === 'soon') {
+      acts = (st.snoozed ? subBtn('unsnooze', 'task', t.id, '今日やる', `${t.name}を今日に戻す`) : '') + chkBtn('done', 'task', t.id, `${t.name}を完了`);
+    }
+    const meta = mode === 'done'
+      ? `<span class="st">完了</span><span>次回 ${esc(fmtMD(addDays(t.last, t.cycle)))}</span><span>${esc(t.category)}</span>`
+      : [
+        `<span class="st">${esc(taskStatusText(st))}</span>`,
+        t.minutes !== null ? `<span class="num">${t.minutes}分</span>` : '',
+        `<span>${esc(cycleLabel(t.cycle))}</span>`,
+        `<span>${esc(t.category)}</span>`,
+      ].join('');
+    return rowHTML({ id: t.id, editKind: 'task', k, title: t.name, meta, acts, ratio: mode === 'done' || st.kind === 'new' ? (mode === 'done' ? null : 0) : st.ratio });
+  }
+
+  // 献立カード（今日の画面・ごはん画面で共通）
+  function mealCardHTML() {
+    const D = state.D;
+    if (!D.meals.length) return '';
+    const cooked = cookedToday();
+    if (cooked) {
+      return `<div class="meal-card">
+        <div class="meal-done">
+          <span class="mark">${icon('check')}</span>
+          <div><div class="eyebrow">Tonight</div><div class="meal-name" style="font-size:20px">${esc(cooked.name)}</div>
+          <div class="meal-meta">今日の献立に決まりました。</div></div>
+        </div>
+        ${cooked.ingredients.length ? `<button class="linkbtn" data-act="meal-shop" data-id="${esc(cooked.id)}">${icon('cart')}材料を買い物リストに入れる</button>` : ''}
+      </div>`;
+    }
+    const m = mealSuggestion();
+    const ds = daysSince(m.last);
+    const when = ds === null ? 'まだ作ったことがない' : `前回 <b>${ds}</b> 日前`;
+    return `<div class="meal-card">
+      <div class="eyebrow">Suggestion</div>
+      <div class="meal-name">${esc(m.name)}</div>
+      <div class="meal-meta">${esc(m.genre)}　·　${when}</div>
+      ${m.ingredients.length ? `<div class="meal-ing">${m.ingredients.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : '<div style="height:14px"></div>'}
+      <div class="meal-acts">
+        <button class="btn" data-act="meal-skip" data-id="${esc(m.id)}">別の案</button>
+        <button class="btn primary" data-act="meal-pick" data-id="${esc(m.id)}">これにする</button>
+      </div>
+      ${m.ingredients.length ? `<button class="linkbtn" data-act="meal-shop" data-id="${esc(m.id)}">${icon('cart')}材料を買い物リストに入れる</button>` : ''}
+    </div>`;
+  }
+
+  // =========================================================
+  // 描画：今日
+  // =========================================================
+  function renderToday() {
+    const D = state.D;
+    const M = todayModel();
+    const hasAny = D.tasks.length || D.stocks.length || D.routines.length || D.meals.length;
+    const hasChores = D.tasks.length || D.stocks.length;
+    const hasTodayItems = hasChores || M.rts.length;
+    const doneN = M.done.length + M.rDoneCount;
+    const total = M.remaining + doneN;
+    const clear = !!hasTodayItems && M.remaining === 0;
+    const pct = clear ? 1 : (total ? doneN / total : 0);
+
+    // ヒーロー
+    $('sumCount').textContent = M.remaining;
+    $('sumMinutes').textContent = M.due.reduce((s, e) => s + (e.kind === 'task' ? (e.item.minutes || 0) : 0), 0);
+    $('doneCount').textContent = doneN;
+    $('ringBar').style.strokeDashoffset = (RING_LEN * (1 - pct)).toFixed(1);
+    $('ringPct').textContent = hasTodayItems ? Math.round(pct * 100) + '%' : '—';
+    $('ringSub').textContent = `${doneN} / ${total}`;
+    $('heroEyebrow').textContent = clear ? 'All clear' : 'Today · 残り';
+    $('hero').classList.toggle('is-clear', clear);
+
+    $('todayEmpty').hidden = !!hasAny;
+
+    // 全部終わったとき
+    const box = $('clearBox');
+    box.hidden = !clear;
+    if (clear) {
+      const nexts = [
+        ...D.tasks.map((t) => ({ name: t.name, d: taskStatus(t).due })),
+        ...D.stocks.map((s) => ({ name: s.name, d: stockInfo(s).nextSwap })),
+      ].filter((x) => x.d && x.d > state.today).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+      const next = nexts[0];
+      box.innerHTML = `<div class="stamp">ALL CLEAR</div>
+        <div class="big">今日の分は、ぜんぶ終わりました</div>
+        <p>あとはゆっくり過ごしましょう。</p>
+        ${next ? `<div class="next">NEXT → ${esc(fmtMD(next.d))}　<b>${esc(next.name)}</b></div>` : ''}`;
+      box.classList.toggle('fresh', state.freshClear);
+    }
+
+    // ルーティン
+    $('routineSec').hidden = M.rts.length === 0;
+    if (M.rts.length) {
+      $('rtCount').textContent = `${M.rDoneCount} / ${M.rts.length}`;
+      const sk = routineStreak();
+      $('streak').hidden = sk === 0;
+      $('streak').textContent = `連続 ${sk}日`;
+      $('rtGrid').innerHTML = M.rts.map((r) => {
+        const on = M.rdone.has(r.id);
+        return `<button class="rt ${on ? 'on' : ''} ${state.justToggled === r.id ? 'pop' : ''}" data-act="rt-toggle" data-id="${esc(r.id)}" aria-pressed="${on}">
+          <span class="box">${icon('check')}</span><span class="nm">${esc(r.name)}</span><span class="slot">${slotOf(r.slot).en}</span>
+        </button>`;
+      }).join('');
+    }
+
+    // 家事・消耗品の交換
+    const showChores = !!hasChores && !clear;
+    $('choresSec').hidden = !showChores;
+    if (showChores) {
+      const dueF = M.due.filter((e) => passFilter(e));
+      $('choresCount').textContent = M.due.length;
+      $('filterSeg').hidden = M.due.length === 0;
+      $('cntAll').textContent = M.due.length;
+      $('cnt10').textContent = M.due.filter((e) => passFilter(e, '10')).length;
+      $('cnt30').textContent = M.due.filter((e) => passFilter(e, '30')).length;
+      let html;
+      if (M.due.length === 0) html = '<div class="state"><p>今日の家事・交換はありません。</p></div>';
+      else if (dueF.length === 0) html = `<div class="state"><div class="big">この条件のものはありません</div><p>絞り込みで ${M.due.length} 件を非表示にしています。</p></div>`;
+      else html = dueF.map((e) => entryRow(e, 'due')).join('');
+      $('todayList').innerHTML = html;
+    }
+
+    // 献立
+    $('mealSec').hidden = D.meals.length === 0;
+    if (D.meals.length) $('mealToday').innerHTML = mealCardHTML();
+
+    // 買い物リストへの導線
+    const sc = shopCount();
+    $('shopLink').hidden = sc === 0;
+    $('shopLinkCount').textContent = sc;
+
+    // もうすぐ・今日やったこと
+    const soonF = M.soon.filter((e) => passFilter(e));
+    $('soonFold').hidden = soonF.length === 0;
+    $('soonFold').open = state.soonOpen;
+    $('soonCount').textContent = soonF.length;
+    $('soonList').innerHTML = soonF.map((e) => entryRow(e, 'soon')).join('');
+    $('doneFold').hidden = M.done.length === 0;
+    $('doneFold').open = state.doneOpen;
+    $('doneCount2').textContent = M.done.length;
+    $('doneList').innerHTML = M.done.map((e) => entryRow(e, 'done')).join('');
+  }
+
+  // =========================================================
+  // 描画：家事（周期・ルーティン）
+  // =========================================================
+  function renderChores() {
+    const D = state.D;
+    $('cntCycle').textContent = D.tasks.length;
+    $('cntRoutine').textContent = D.routines.length;
+    document.querySelectorAll('#choresSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.choresTab));
+    const q = state.search.trim().toLowerCase();
+    const hit = (...xs) => !q || xs.some((x) => String(x).toLowerCase().includes(q));
+    let html = '';
+
+    if (state.choresTab === 'cycle') {
+      if (!D.tasks.length) { $('choresBody').innerHTML = emptyState('周期の家事はまだありません', 'task'); return; }
+      const items = D.tasks.filter((t) => hit(t.name, t.category));
+      const groups = groupBy(items, (t) => t.category);
+      for (const [c, list] of groups) {
+        html += catHead(c, list.length);
+        list.sort((a, b) => (taskStatus(b).ratio - taskStatus(a).ratio) || byName(a, b));
+        for (const t of list) {
+          const st = taskStatus(t);
+          const k = st.snoozed ? 'k-snoozed' : 'k-' + st.kind;
+          const meta = `<span>${esc(cycleLabel(t.cycle))}</span><span>${st.due ? '次回 ' + esc(fmtMD(st.due)) : '前回：未記録'}</span>${t.minutes !== null ? `<span class="num">${t.minutes}分</span>` : ''}`;
+          html += rowHTML({ id: t.id, editKind: 'task', k, title: t.name, meta, acts: `<span class="st-right">${esc(taskStatusText(st))}</span>`, ratio: st.kind === 'new' ? 0 : st.ratio });
+        }
+      }
+    } else {
+      if (!D.routines.length) { $('choresBody').innerHTML = emptyState('ルーティンはまだありません', 'routine'); return; }
+      const done = doneSetOn(state.today);
+      const items = D.routines.filter((r) => hit(r.name, slotOf(r.slot).label));
+      for (const s of SLOTS) {
+        const list = items.filter((r) => r.slot === s.v);
+        if (!list.length) continue;
+        html += catHead(s.label, list.length);
+        for (const r of list) {
+          const sch = isScheduled(r, state.today);
+          const on = done.has(r.id);
+          const k = !sch ? 'k-snoozed' : on ? 'k-done' : 'k-today';
+          const label = !sch ? '今日は休み' : on ? '今日 済' : '今日';
+          html += rowHTML({ id: r.id, editKind: 'routine', k, title: r.name, meta: `<span>${esc(daysLabel(r.days))}</span>`, acts: `<span class="st-right">${label}</span>` });
+        }
+      }
+    }
+    $('choresBody').innerHTML = html || '<div class="state"><p>該当するものはありません</p></div>';
+  }
+  function groupBy(items, keyFn) {
+    const m = new Map();
+    for (const x of items) {
+      const k = keyFn(x);
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(x);
+    }
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ja'));
+  }
+  const catHead = (name, n) => `<div class="cat-head"><span class="name">${esc(name)}</span><span class="n">${pad(n)}</span></div>`;
+  const emptyState = (title, kind) => `<div class="state"><div class="big">${esc(title)}</div>
+    <p>右下の ＋ から追加するか、設定の「おすすめ項目」からまとめて登録できます。</p>
+    <button class="btn primary" data-act="goto-tpl" data-kind="${kind}">おすすめ項目を見る</button></div>`;
+
+  // =========================================================
+  // 描画：買い物（リスト・ストック）
+  // =========================================================
+  function renderShop() {
+    const D = state.D;
+    $('cntShop').textContent = shopCount();
+    $('cntStock').textContent = D.stocks.length;
+    document.querySelectorAll('#shopSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.shopTab));
+    let html = '';
+
+    if (state.shopTab === 'list') {
+      html += `<form class="quick" id="quickAdd" autocomplete="off">
+        <input type="text" id="quickName" maxlength="50" placeholder="買うものを追加（例：牛乳）" enterkeyhint="done">
+        <button type="submit" class="btn primary">追加</button>
+      </form>`;
+      const auto = autoShop();
+      const items = D.shopping.filter((x) => !x.done);
+      const done = D.shopping.filter((x) => x.done);
+      if (!auto.length && !items.length && !done.length) {
+        html += `<div class="state" style="margin-top:14px"><div class="big">買うものはありません</div>
+          <p>上の欄から追加できます。消耗品の在庫が少なくなると、ここに自動で表示されます。</p></div>`;
+      }
+      if (auto.length) {
+        html += `<div class="sec-head"><span class="eyebrow">Auto</span><span class="ttl">在庫が少ない消耗品</span><span class="n">${auto.length}</span></div>`;
+        for (const { s, si } of auto) {
+          const left = Math.max(0, si.totalLeft);
+          const meta = `<span class="st">${s.stock === 0 ? '在庫なし' : '残りわずか'}</span><span>${left === 0 ? 'もうすぐなくなる見込み' : `あと約${left}日でなくなる見込み`}</span>${s.buyQty > 1 ? `<span class="num">×${s.buyQty}</span>` : ''}`;
+          html += rowHTML({ id: s.id, editKind: 'stock', k: s.stock === 0 ? 'k-over' : 'k-today', title: s.name, meta, acts: chkBtn('buy', 'stock', s.id, `${s.name}を買った`) });
+        }
+      }
+      if (items.length) {
+        html += `<div class="sec-head"><span class="eyebrow">List</span><span class="ttl">リスト</span><span class="n">${items.length}</span></div>`;
+        for (const x of items) {
+          const meta = `${x.qty ? `<span class="num">${esc(x.qty)}</span>` : ''}${x.source === 'meal' ? '<span>献立の材料</span>' : ''}`;
+          html += rowHTML({ id: x.id, editKind: 'shop', k: 'k-shop', title: x.name, meta, acts: chkBtn('shop-check', 'shop', x.id, `${x.name}を購入済みにする`) });
+        }
+      }
+      if (done.length) {
+        html += `<div class="sec-head"><span class="eyebrow">Done</span><span class="ttl">購入済み</span><span class="n">${done.length}</span></div>`;
+        for (const x of done) {
+          html += rowHTML({ id: x.id, editKind: 'shop', k: 'k-done', cls: 'checked', title: x.name, meta: x.qty ? `<span class="num">${esc(x.qty)}</span>` : '', acts: chkBtn('shop-uncheck', 'shop', x.id, `${x.name}を未購入に戻す`) });
+        }
+      }
+      if (auto.length || items.length || done.length) {
+        html += `<div class="list-acts">
+          ${auto.length || items.length ? '<button class="btn" data-act="shop-copy">テキストでコピー</button>' : ''}
+          ${done.length ? '<button class="btn" data-act="shop-clear">購入済みを消す</button>' : ''}
+        </div>`;
+      }
+    } else {
+      if (!D.stocks.length) { $('shopBody').innerHTML = emptyState('消耗品はまだありません', 'stock'); return; }
+      const list = D.stocks.map((s) => ({ s, si: stockInfo(s) })).sort((a, b) => a.si.totalLeft - b.si.totalLeft || byName(a.s, b.s));
+      html += `<p class="hint-line" style="font-size:12.5px;color:var(--muted);margin:2px 2px 10px">「交換」で新しいものを開けた日を記録し、実際にもった日数から目安を自動で調整します。「+」は買って在庫に加えたときに押します。</p>`;
+      for (const { s, si } of list) {
+        let k, label;
+        if (si.buy) { k = 'k-over'; label = '買い時'; }
+        else if (si.replace) { k = 'k-today'; label = '交換時期'; }
+        else { k = 'k-ok'; label = `約${si.totalLeft}日分`; }
+        const meta = `<span class="st">${label}</span><span class="num">在庫 ${s.stock}個</span><span>今の あと${Math.max(0, si.curLeft)}日</span><span>1個≈${s.days}日${s.history.length ? '（実績）' : ''}</span>`;
+        const acts = subBtn('buy', 'stock', s.id, `+${s.buyQty}`, `${s.name}を${s.buyQty}個 在庫に追加`) + subBtn('replace', 'stock', s.id, '交換', `${s.name}を交換した`);
+        html += rowHTML({ id: s.id, editKind: 'stock', k, title: s.name, meta, acts, ratio: si.ratio });
+      }
+    }
+    $('shopBody').innerHTML = html;
+  }
+  function shoppingText() {
+    const lines = [`買い物リスト（${fmtMD(state.today)}）`];
+    for (const { s } of autoShop()) lines.push(`・${s.name}${s.buyQty > 1 ? ` ×${s.buyQty}` : ''}`);
+    for (const x of state.D.shopping.filter((y) => !y.done)) lines.push(`・${x.name}${x.qty ? `（${x.qty}）` : ''}`);
+    return lines.join('\n');
+  }
+
+  // =========================================================
+  // 描画：ごはん（献立）
+  // =========================================================
+  function renderMeals() {
+    const D = state.D;
+    if (!D.meals.length) { $('mealsBody').innerHTML = emptyState('献立はまだありません', 'meal'); return; }
+    let html = `<div class="sec-head" style="margin-top:0"><span class="eyebrow">Dinner</span><span class="ttl">今日の献立</span></div>${mealCardHTML()}`;
+    for (const [g, list] of groupBy(D.meals, (m) => m.genre)) {
+      html += catHead(g, list.length);
+      list.sort((a, b) => (daysSince(b.last) ?? 1e9) - (daysSince(a.last) ?? 1e9) || byName(a, b));
+      for (const m of list) {
+        const ds = daysSince(m.last);
+        let k, label;
+        if (ds === null) { k = 'k-new'; label = '未作成'; }
+        else if (ds <= 0) { k = 'k-done'; label = '今日'; }
+        else if (ds >= 14) { k = 'k-soon'; label = `${ds}日前`; }
+        else { k = 'k-ok'; label = `${ds}日前`; }
+        const meta = m.ingredients.length ? `<span>${esc(m.ingredients.slice(0, 4).join('・'))}${m.ingredients.length > 4 ? ' ほか' : ''}</span>` : '<span>材料未登録</span>';
+        html += rowHTML({ id: m.id, editKind: 'meal', k, title: m.name, meta, acts: `<span class="st-right">${label}</span>` });
+      }
+    }
+    $('mealsBody').innerHTML = html;
+  }
+
+  // =========================================================
+  // 描画：設定
+  // =========================================================
+  const COLL = { task: 'tasks', routine: 'routines', stock: 'stocks', meal: 'meals', shop: 'shopping' };
+  function renderSettings() {
+    const D = state.D;
+    const kind = state.tplKind;
+    document.querySelectorAll('#tplSeg button').forEach((b) => b.classList.toggle('active', b.dataset.tplKind === kind));
+    $('tplNote').textContent = TPL_NOTE[kind];
+    const names = new Set(D[COLL[kind]].map((x) => x.name));
+    const list = TEMPLATES[kind];
+    const sub = (tp) => {
+      switch (kind) {
+        case 'task': return `${tp.category} · ${cycleLabel(tp.cycle)} · ${tp.minutes}分`;
+        case 'routine': return slotOf(tp.slot).label;
+        case 'stock': return `${tp.category} · 1個≈${tp.days}日`;
+        default: return `${tp.genre} · ${tp.ingredients.join('・')}`;
+      }
+    };
+    $('tplList').innerHTML = list.map((tp, i) => {
+      const done = names.has(tp.name);
+      return `<label class="tpl ${done ? 'done' : ''}">
+        <input type="checkbox" data-tpl="${i}" ${done ? 'disabled' : 'checked'}>
+        <span class="grow">${esc(tp.name)}<span class="sub">${esc(sub(tp))}</span></span>
+        ${done ? '<span class="eyebrow">Added</span>' : ''}
+      </label>`;
+    }).join('');
+    $('tplAddBtn').disabled = list.every((tp) => names.has(tp.name));
+    $('exportText').value = JSON.stringify({ version: DATA_VERSION, exportedAt: new Date().toISOString(), ...D }, null, 2);
+    $('statsLine').textContent = `家事 ${D.tasks.length} · ルーティン ${D.routines.length} · 消耗品 ${D.stocks.length} · 献立 ${D.meals.length} · 買い物 ${D.shopping.length}`;
+    applyTheme(getTheme());
+  }
+
+  // =========================================================
+  // 全体の描画
+  // =========================================================
+  function render() {
+    state.today = localDateStr();
+    const [y, m, d] = state.today.split('-');
+    $('todayLabel').textContent = `${y}.${m}.${d} ${WEEK_EN[weekday(state.today)]}`;
+    for (const v of VIEWS) $('view-' + v).hidden = state.view !== v;
+    document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
+    document.querySelectorAll('#filterSeg button').forEach((b) => b.classList.toggle('active', b.dataset.filter === state.filter));
+    $('fab').hidden = state.view === 'settings';
+    const sc = shopCount();
+    $('shopBadge').hidden = sc === 0;
+    $('shopBadge').textContent = sc > 99 ? '99+' : sc;
+    switch (state.view) {
+      case 'today': renderToday(); break;
+      case 'chores': renderChores(); break;
+      case 'shop': renderShop(); break;
+      case 'meals': renderMeals(); break;
+      default: renderSettings();
+    }
+    state.justToggled = null;
+    state.freshClear = false;
+  }
+  function go(view) {
+    state.view = view;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  // =========================================================
+  // テーマ
+  // =========================================================
   function getTheme() {
     try { return localStorage.getItem(THEME_KEY) || 'auto'; } catch (_) { return 'auto'; }
   }
@@ -704,289 +1607,9 @@
     document.querySelectorAll('#themeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.themeOpt === v));
   }
 
-  // ===== 保存・読み込み =====
-  function save() {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA_VERSION, tasks: state.tasks }));
-    } catch (e) {
-      $('storageWarn').hidden = false;
-    }
-  }
-  function load() {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return [];
-      return normalizeTasks(JSON.parse(raw));
-    } catch (e) {
-      $('storageWarn').hidden = false;
-      return [];
-    }
-  }
-
-  // 外部から来たデータ（読み込み・localStorage）を安全な形にそろえる
-  function normalizeTask(o) {
-    if (!o || typeof o !== 'object') return null;
-    const name = String(o.name ?? '').trim().slice(0, 50);
-    if (!name) return null;
-    const cycle = Math.round(Number(o.cycle));
-    if (!(cycle >= 1 && cycle <= 3650)) return null;
-    let minutes = null;
-    if (o.minutes !== null && o.minutes !== undefined && o.minutes !== '') {
-      const m = Math.round(Number(o.minutes));
-      if (Number.isFinite(m) && m >= 0 && m <= 999) minutes = m;
-    }
-    return {
-      id: typeof o.id === 'string' && o.id ? o.id.slice(0, 64) : uid(),
-      type: typeof o.type === 'string' && o.type ? o.type : 'cycle', // 第2段階以降で種別を増やす想定
-      name,
-      category: String(o.category ?? '').trim().slice(0, 30) || '未分類',
-      cycle,
-      last: isDateStr(o.last) ? o.last : null,
-      minutes,
-      snooze: isDateStr(o.snooze) ? o.snooze : null,
-    };
-  }
-  function normalizeTasks(data) {
-    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : null);
-    if (!arr) throw new Error('形式が正しくありません');
-    const seen = new Set();
-    const out = [];
-    for (const o of arr) {
-      const t = normalizeTask(o);
-      if (!t) continue;
-      if (seen.has(t.id)) t.id = uid();
-      seen.add(t.id);
-      out.push(t);
-    }
-    return out;
-  }
-
-  // ===== 状態の判定 =====
-  // kind: over(超過) / today(今日) / soon(1〜2日) / ok(余裕) / new(未記録)
-  function statusOf(t) {
-    const today = state.today;
-    const snoozed = !!(t.snooze && t.snooze > today);
-    if (!t.last) return { kind: 'new', remaining: null, ratio: -1, due: null, snoozed };
-    const elapsed = toDayNum(today) - toDayNum(t.last);
-    const remaining = t.cycle - elapsed;
-    let kind;
-    if (remaining < 0) kind = 'over';
-    else if (remaining === 0) kind = 'today';
-    else if (remaining <= 2) kind = 'soon';
-    else kind = 'ok';
-    return { kind, remaining, ratio: elapsed / t.cycle, due: addDays(t.last, t.cycle), snoozed };
-  }
-  function statusText(st) {
-    if (st.snoozed) return '明日へ';
-    switch (st.kind) {
-      case 'over': return `${-st.remaining}日超過`;
-      case 'today': return '今日';
-      case 'soon':
-      case 'ok': return `あと${st.remaining}日`;
-      default: return '未記録';
-    }
-  }
-  // 優先度順：遅れの割合（経過日数÷周期）が大きい順。未記録は最後
-  function byPriority(a, b) {
-    const sa = statusOf(a), sb = statusOf(b);
-    if (sa.ratio !== sb.ratio) return sb.ratio - sa.ratio;
-    return a.name.localeCompare(b.name, 'ja');
-  }
-  function passFilter(t, f = state.filter) {
-    if (f === 'all') return true;
-    return t.minutes !== null && t.minutes <= Number(f);
-  }
-
-  // 今日の画面用に、タスクを「今日やる／もうすぐ／今日やった」に振り分ける
-  function buckets() {
-    const due = [], soon = [], done = [];
-    for (const t of state.tasks) {
-      const st = statusOf(t);
-      if (t.last === state.today && !st.snoozed) { done.push(t); continue; }
-      if (st.snoozed) { soon.push(t); continue; }
-      if (st.kind === 'over' || st.kind === 'today' || st.kind === 'new') due.push(t);
-      else if (st.kind === 'soon') soon.push(t);
-    }
-    return { due, soon, done };
-  }
-
-  // ===== 描画部品 =====
-  function meter(st) {
-    const w = st.kind === 'new' ? 0 : Math.max(0, Math.min(1, st.ratio)) * 100;
-    return `<span class="meter"><i style="width:${w.toFixed(1)}%"></i></span>`;
-  }
-  function metaLine(t, st, extra = '') {
-    return [
-      `<span class="st">${esc(statusText(st))}</span>`,
-      t.minutes !== null ? `<span class="num">${t.minutes}分</span>` : '',
-      `<span>${esc(cycleLabel(t.cycle))}</span>`,
-      `<span>${esc(t.category)}</span>`,
-      extra,
-    ].join('');
-  }
-  function taskRow(t, mode) {
-    const st = statusOf(t);
-    const id = esc(t.id);
-    const k = mode === 'done' ? 'k-done' : (st.snoozed ? 'k-snoozed' : 'k-' + st.kind);
-    let acts = '';
-    if (mode === 'due') {
-      acts = `<button class="snz" data-act="snooze" data-id="${id}" aria-label="${esc(t.name)}を明日に回す">明日${icon('next')}</button>
-              <button class="chk" data-act="done" data-id="${id}" aria-label="${esc(t.name)}を完了">${icon('check')}</button>`;
-    } else if (mode === 'soon' && st.snoozed) {
-      acts = `<button class="snz" data-act="unsnooze" data-id="${id}">今日やる</button>
-              <button class="chk" data-act="done" data-id="${id}" aria-label="${esc(t.name)}を完了">${icon('check')}</button>`;
-    } else if (mode === 'soon') {
-      acts = `<button class="chk" data-act="done" data-id="${id}" aria-label="${esc(t.name)}を先に完了">${icon('check')}</button>`;
-    }
-    const meta = mode === 'done'
-      ? `<span class="st">完了</span><span>次回 ${esc(fmtMD(addDays(t.last, t.cycle)))}</span><span>${esc(t.category)}</span>`
-      : metaLine(t, st);
-    return `<article class="row ${k}" data-row="${id}">
-      <span class="led"></span>
-      <button class="row-main" data-act="edit" data-id="${id}" aria-label="${esc(t.name)}を編集">
-        <span class="row-title">${esc(t.name)}</span>
-        <span class="row-meta">${meta}</span>
-      </button>
-      <div class="row-acts">${acts}</div>
-      ${mode === 'done' ? '' : meter(st)}
-    </article>`;
-  }
-
-  // ===== 描画：今日 =====
-  function renderToday() {
-    const { due, soon, done } = buckets();
-    const dueF = due.filter((t) => passFilter(t)).sort(byPriority);
-    const soonF = soon.filter((t) => passFilter(t)).sort(byPriority);
-    const hasTasks = state.tasks.length > 0;
-
-    // ヒーロー（全体の進み具合。絞り込みに関係なく表示）
-    const totalMin = due.reduce((s, t) => s + (t.minutes || 0), 0);
-    const total = done.length + due.length;
-    const clear = hasTasks && due.length === 0;
-    const pct = clear ? 1 : (total ? done.length / total : 0);
-    $('sumCount').textContent = due.length;
-    $('sumMinutes').textContent = totalMin;
-    $('doneCount').textContent = done.length;
-    $('ringBar').style.strokeDashoffset = (RING_LEN * (1 - pct)).toFixed(1);
-    $('ringPct').textContent = hasTasks ? Math.round(pct * 100) + '%' : '—';
-    $('ringSub').textContent = `${done.length} / ${total}`;
-    $('heroEyebrow').textContent = clear ? 'All clear' : 'Today · 残り';
-    $('hero').classList.toggle('is-clear', clear);
-
-    $('cntAll').textContent = due.length;
-    $('cnt10').textContent = due.filter((t) => passFilter(t, '10')).length;
-    $('cnt30').textContent = due.filter((t) => passFilter(t, '30')).length;
-
-    let html;
-    if (!hasTasks) {
-      html = `<div class="state">
-        <div class="big">まだ何も登録されていません</div>
-        <p>右下の ＋ から追加するか、おすすめ項目をまとめて登録できます。</p>
-        <button class="btn primary" data-act="goto-settings">おすすめ項目を見る</button>
-      </div>`;
-    } else if (clear) {
-      const next = state.tasks
-        .map((t) => ({ t, st: statusOf(t) }))
-        .filter((x) => x.st.due && x.st.due > state.today)
-        .sort((a, b) => (a.st.due < b.st.due ? -1 : a.st.due > b.st.due ? 1 : 0))[0];
-      html = `<div class="state">
-        <div class="stamp">ALL CLEAR</div>
-        <div class="big">今日の分は、ぜんぶ終わりました</div>
-        <p>あとはゆっくり過ごしましょう。</p>
-        ${next ? `<div class="next">NEXT → ${esc(fmtMD(next.st.due))}　<b>${esc(next.t.name)}</b></div>` : ''}
-      </div>`;
-    } else if (dueF.length === 0) {
-      html = `<div class="state">
-        <div class="big">この条件のタスクはありません</div>
-        <p>絞り込みで ${due.length} 件を非表示にしています。</p>
-      </div>`;
-    } else {
-      html = dueF.map((t) => taskRow(t, 'due')).join('');
-    }
-    $('todayList').innerHTML = html;
-
-    $('soonFold').hidden = soonF.length === 0;
-    $('soonFold').open = state.soonOpen;
-    $('soonCount').textContent = soonF.length;
-    $('soonList').innerHTML = soonF.map((t) => taskRow(t, 'soon')).join('');
-
-    $('doneFold').hidden = done.length === 0;
-    $('doneFold').open = state.doneOpen;
-    $('doneCount2').textContent = done.length;
-    $('doneList').innerHTML = done.slice().sort((a, b) => a.name.localeCompare(b.name, 'ja')).map((t) => taskRow(t, 'done')).join('');
-  }
-
-  // ===== 描画：一覧 =====
-  function renderList() {
-    const q = state.search.trim().toLowerCase();
-    if (state.tasks.length === 0) {
-      $('listBody').innerHTML = '<div class="state"><div class="big">まだ何も登録されていません</div><p>右下の ＋ から追加できます。</p></div>';
-      return;
-    }
-    const items = state.tasks.filter((t) => !q || t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
-    if (items.length === 0) {
-      $('listBody').innerHTML = '<div class="state"><p>該当するタスクはありません</p></div>';
-      return;
-    }
-    const groups = new Map();
-    for (const t of items) {
-      if (!groups.has(t.category)) groups.set(t.category, []);
-      groups.get(t.category).push(t);
-    }
-    const cats = [...groups.keys()].sort((a, b) => a.localeCompare(b, 'ja'));
-    let html = '';
-    for (const c of cats) {
-      const list = groups.get(c).sort(byPriority);
-      html += `<div class="cat-head"><span class="name">${esc(c)}</span><span class="n">${pad(list.length)}</span></div>`;
-      for (const t of list) {
-        const st = statusOf(t);
-        const next = st.due ? `次回 ${fmtMD(st.due)}` : '前回：未記録';
-        const k = st.snoozed ? 'k-snoozed' : 'k-' + st.kind;
-        html += `<article class="row listrow ${k}" data-act="edit" data-id="${esc(t.id)}">
-          <span class="led"></span>
-          <button class="row-main" data-act="edit" data-id="${esc(t.id)}">
-            <span class="row-title">${esc(t.name)}</span>
-            <span class="row-meta"><span>${esc(cycleLabel(t.cycle))}</span><span>${esc(next)}</span>${t.minutes !== null ? `<span class="num">${t.minutes}分</span>` : ''}</span>
-          </button>
-          <span class="st-right">${esc(statusText(st))}</span>
-          ${meter(st)}
-        </article>`;
-      }
-    }
-    $('listBody').innerHTML = html;
-  }
-
-  // ===== 描画：設定 =====
-  function renderSettings() {
-    const names = new Set(state.tasks.map((t) => t.name));
-    $('tplList').innerHTML = TEMPLATES.map((tp, i) => {
-      const done = names.has(tp.name);
-      return `<label class="tpl ${done ? 'done' : ''}">
-        <input type="checkbox" data-tpl="${i}" ${done ? 'disabled' : 'checked'}>
-        <span class="grow">${esc(tp.name)}<span class="sub">${esc(tp.category)} · ${esc(cycleLabel(tp.cycle))} · ${tp.minutes}分</span></span>
-        ${done ? '<span class="eyebrow">Added</span>' : ''}
-      </label>`;
-    }).join('');
-    $('tplAddBtn').disabled = TEMPLATES.every((tp) => names.has(tp.name));
-    $('exportText').value = JSON.stringify({ version: DATA_VERSION, exportedAt: new Date().toISOString(), tasks: state.tasks }, null, 2);
-    $('statsLine').textContent = `登録件数 ${state.tasks.length} 件`;
-    applyTheme(getTheme());
-  }
-
-  function render() {
-    state.today = localDateStr();
-    const [y, m, d] = state.today.split('-');
-    $('todayLabel').textContent = `${y}.${m}.${d} ${WEEK_EN[weekday(state.today)]}`;
-    for (const v of ['today', 'list', 'settings']) $('view-' + v).hidden = state.view !== v;
-    document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
-    document.querySelectorAll('#filterSeg button').forEach((b) => b.classList.toggle('active', b.dataset.filter === state.filter));
-    $('fab').hidden = state.view === 'settings';
-    if (state.view === 'today') renderToday();
-    else if (state.view === 'list') renderList();
-    else renderSettings();
-  }
-
-  // ===== トースト（元に戻す） =====
+  // =========================================================
+  // トースト（元に戻す）
+  // =========================================================
   let toastTimer = null;
   let undoFn = null;
   function showToast(msg, undo) {
@@ -1006,51 +1629,104 @@
     hideToast();
     if (fn) fn();
   });
-
-  // タスク1件を変更し、変更前の状態に戻せるようにする
-  function mutateWithUndo(id, mutate, msg) {
-    const t = state.tasks.find((x) => x.id === id);
-    if (!t) return;
-    const before = { ...t };
-    mutate(t);
-    save();
-    render();
-    showToast(msg, () => {
-      const cur = state.tasks.find((x) => x.id === id);
-      if (cur) Object.assign(cur, before);
-      save();
+  // 今日の分が全部終わった瞬間の演出
+  function celebrateIfCleared(before) {
+    const M = todayModel();
+    if (before > 0 && M.remaining === 0) {
+      if (!$('toast').hidden && undoFn) $('toastMsg').textContent = '今日の分はすべて完了しました';
+      else showToast('今日の分はすべて完了しました');
+      state.freshClear = true;
       render();
-    });
-  }
-
-  // ===== 操作 =====
-  function doDone(id) {
-    const t = state.tasks.find((x) => x.id === id);
-    if (!t) return;
-    const dueBefore = buckets().due.length;
-    mutateWithUndo(id, (x) => { x.last = state.today; x.snooze = null; }, `「${t.name}」完了`);
-    if (dueBefore > 0 && buckets().due.length === 0) {
-      showToastKeepUndo('今日の分はすべて完了しました');
       const hero = $('hero');
       hero.classList.remove('just-cleared');
       void hero.offsetWidth; // アニメーションを再生し直す
       hero.classList.add('just-cleared');
     }
   }
-  // 「元に戻す」は残したまま、メッセージだけ差し替える
-  function showToastKeepUndo(msg) {
-    if (!$('toast').hidden) $('toastMsg').textContent = msg;
-  }
-  function doSnooze(id) {
-    const t = state.tasks.find((x) => x.id === id);
+
+  // =========================================================
+  // 操作
+  // =========================================================
+  const find = (coll, id) => state.D[coll].find((x) => x.id === id);
+
+  function doneTask(id) {
+    const t = find('tasks', id);
     if (!t) return;
-    mutateWithUndo(id, (x) => { x.snooze = addDays(state.today, 1); }, `「${t.name}」を明日に回しました`);
+    const before = todayModel().remaining;
+    commit(`「${t.name}」完了`, () => { t.last = state.today; t.snooze = null; });
+    celebrateIfCleared(before);
   }
-  function doUnsnooze(id) {
-    const t = state.tasks.find((x) => x.id === id);
-    if (!t) return;
-    mutateWithUndo(id, (x) => { x.snooze = null; }, `「${t.name}」を今日に戻しました`);
+  // 交換：実際にもった日数を記録し、目安（1個あたりの日数）を直近の平均に更新する
+  function replaceStock(id) {
+    const s = find('stocks', id);
+    if (!s) return;
+    const before = todayModel().remaining;
+    commit(`「${s.name}」を交換しました（在庫 ${Math.max(0, s.stock - 1)}個）`, () => {
+      const used = diffDays(state.today, s.opened);
+      if (used >= 1) {
+        s.history = [...s.history, used].slice(-5);
+        s.days = Math.max(1, Math.round(s.history.reduce((a, b) => a + b, 0) / s.history.length));
+      }
+      if (s.stock > 0) s.stock -= 1;
+      s.opened = state.today;
+      s.lastReplaced = state.today;
+      s.snooze = null;
+    });
+    celebrateIfCleared(before);
   }
+  function buyStock(id) {
+    const s = find('stocks', id);
+    if (!s) return;
+    commit(`「${s.name}」を在庫に +${s.buyQty}`, () => { s.stock += s.buyQty; });
+  }
+  function snoozeItem(kind, id) {
+    const x = find(COLL[kind], id);
+    if (!x) return;
+    commit(`「${x.name}」を明日に回しました`, () => { x.snooze = addDays(state.today, 1); });
+  }
+  function unsnoozeItem(kind, id) {
+    const x = find(COLL[kind], id);
+    if (!x) return;
+    commit(`「${x.name}」を今日に戻しました`, () => { x.snooze = null; });
+  }
+  function toggleRoutine(id) {
+    const D = state.D, today = state.today;
+    const before = todayModel().remaining;
+    const wasComplete = dayComplete(today) === true;
+    const set = doneSetOn(today);
+    if (set.has(id)) set.delete(id);
+    else { set.add(id); vibrate(); }
+    D.routineLog[today] = [...set];
+    save();
+    state.justToggled = id;
+    render();
+    if (!wasComplete && dayComplete(today) === true) showToast(`ルーティン達成 · 連続 ${routineStreak()}日`);
+    celebrateIfCleared(before);
+  }
+  function mealPick(id) {
+    const m = find('meals', id);
+    if (!m) return;
+    commit(`今日の献立は「${m.name}」`, () => { m.last = state.today; });
+  }
+  function mealSkip(id) {
+    const D = state.D;
+    if (D.mealDay.date !== state.today) D.mealDay = { date: state.today, skip: [] };
+    D.mealDay.skip.push(id);
+    save();
+    render();
+  }
+  function mealToShop(id) {
+    const m = find('meals', id);
+    if (!m) return;
+    if (!m.ingredients.length) { showToast('材料が登録されていません'); return; }
+    const existing = new Set(state.D.shopping.filter((x) => !x.done).map((x) => x.name));
+    const add = m.ingredients.filter((x) => !existing.has(x));
+    if (!add.length) { showToast('材料はすべてリストに入っています'); return; }
+    commit(`材料 ${add.length}件を買い物リストに追加しました`, (D) => {
+      for (const name of add) D.shopping.push({ id: uid(), name, qty: '', done: false, doneAt: null, source: 'meal' });
+    });
+  }
+
   // 行のアニメーションを見せてから処理する
   function animateThen(el, cls, ms, fn) {
     const row = el.closest('.row');
@@ -1060,33 +1736,389 @@
     setTimeout(fn, ms);
   }
 
+  // =========================================================
+  // 追加・編集フォーム（種類ごとの項目定義から組み立てる）
+  // =========================================================
+  const nameField = (ph) => ({ k: 'name', t: 'text', ey: 'Name', label: '名前', ph, max: 50, req: true });
+  const numChips = (arr, unit = '') => arr.map((v) => ({ v, label: `${v}${unit}` }));
+  const FORMS = {
+    task: {
+      coll: 'tasks', title: '家事',
+      fields: [
+        nameField('例：お風呂掃除'),
+        { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: TASK_CATS },
+        { k: 'cycle', t: 'num', ey: 'Cycle', label: '周期', unit: '日ごと', min: 1, max: 3650, req: true, chips: CYCLE_PRESETS.map((p) => ({ v: p.days, label: p.label })) },
+        { k: 'last', t: 'date', ey: 'Last', label: '前回実施日', hint: '空欄（未記録）の場合は「今日やること」に表示されます。' },
+        { k: 'minutes', t: 'num', ey: 'Time', label: '所要時間の目安', unit: '分', min: 0, max: 999, chips: numChips([5, 10, 15, 30, 60], '分') },
+      ],
+      defaults: () => ({ cycle: 7, minutes: 10, last: null }),
+      create: (v) => ({ id: uid(), type: 'cycle', ...v, snooze: null }),
+      beforeUpdate: (it, v) => { if (it.last !== v.last) it.snooze = null; },
+    },
+    routine: {
+      coll: 'routines', title: 'ルーティン',
+      fields: [
+        nameField('例：歯磨き（朝）'),
+        { k: 'slot', t: 'pick', ey: 'When', label: '時間帯', options: SLOTS.map((s) => ({ v: s.v, label: s.label })) },
+        { k: 'days', t: 'weekdays', ey: 'Days', label: '曜日', hint: '何も選ばない場合は毎日です。' },
+      ],
+      defaults: () => ({ slot: 'morning', days: [] }),
+      create: (v) => ({ id: uid(), ...v, created: state.today }),
+    },
+    stock: {
+      coll: 'stocks', title: '消耗品',
+      fields: [
+        nameField('例：トイレットペーパー（1パック）'),
+        { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: STOCK_CATS },
+        { k: 'days', t: 'num', ey: 'Life', label: '1個あたりもつ日数（目安）', unit: '日', min: 1, max: 3650, req: true, chips: numChips([7, 14, 30, 60, 90], '日') },
+        { k: 'stock', t: 'num', ey: 'Stock', label: '在庫（未開封の数）', unit: '個', min: 0, max: 999, req: true, chips: numChips([0, 1, 2, 3, 5], '個') },
+        { k: 'opened', t: 'date', ey: 'Opened', label: '今のを使い始めた日', hint: '空欄の場合は今日になります。', noClear: true, emptyToday: true },
+        { k: 'lead', t: 'num', ey: 'Alert', label: 'なくなる何日前に買い物リストへ出すか', unit: '日前', min: 0, max: 365, req: true, chips: numChips([3, 7, 14], '日') },
+        { k: 'buyQty', t: 'num', ey: 'Buy', label: '1回に買う数', unit: '個', min: 1, max: 99, req: true, chips: numChips([1, 2, 3], '個') },
+      ],
+      defaults: () => ({ days: 30, stock: 0, opened: state.today, lead: 7, buyQty: 1 }),
+      create: (v) => ({ id: uid(), ...v, history: [], snooze: null, lastReplaced: null }),
+      beforeUpdate: (it, v) => { if (it.opened !== v.opened) it.snooze = null; },
+      note: (it) => (it && it.history.length
+        ? `実際にもった日数（直近${it.history.length}回）：${it.history.join('・')}日。交換するたびに平均で目安を更新します。`
+        : '交換するたびに実際にもった日数を記録し、目安を自動で調整します。'),
+    },
+    meal: {
+      coll: 'meals', title: '献立',
+      fields: [
+        nameField('例：カレーライス'),
+        { k: 'genre', t: 'cat', ey: 'Genre', label: 'ジャンル', defaults: GENRES },
+        { k: 'ingredients', t: 'area', ey: 'Items', label: '材料（1行に1つ）', ph: '玉ねぎ\nにんじん\nじゃがいも' },
+        { k: 'last', t: 'date', ey: 'Last', label: '前回作った日', hint: '空欄の場合は「まだ作ったことがない」扱いで、優先して提案されます。' },
+      ],
+      defaults: () => ({ ingredients: [], last: null }),
+      create: (v) => ({ id: uid(), ...v }),
+    },
+    shop: {
+      coll: 'shopping', title: '買い物',
+      fields: [
+        nameField('例：牛乳'),
+        { k: 'qty', t: 'text', ey: 'Memo', label: '数量・メモ', ph: '例：2本、低脂肪', max: 30 },
+      ],
+      defaults: () => ({ qty: '' }),
+      create: (v) => ({ id: uid(), ...v, done: false, doneAt: null, source: 'manual' }),
+    },
+  };
+
+  function categoryOptions(f, kind, cur) {
+    const set = new Set(f.defaults);
+    for (const x of state.D[FORMS[kind].coll]) set.add(x[f.k]);
+    if (cur) set.add(cur);
+    return [...set];
+  }
+  function fieldHTML(kind, f, v) {
+    const id = 'f_' + f.k;
+    const head = `<span class="eyebrow">${f.ey}</span>${esc(f.label)}`;
+    const hint = f.hint ? `<div class="hint">${esc(f.hint)}</div>` : '';
+    switch (f.t) {
+      case 'text':
+        return `<div class="field"><label for="${id}">${head}</label>
+          <input type="text" id="${id}" maxlength="${f.max}" placeholder="${esc(f.ph || '')}" value="${esc(v ?? '')}" autocomplete="off">${hint}</div>`;
+      case 'area':
+        return `<div class="field"><label for="${id}">${head}</label>
+          <textarea id="${id}" placeholder="${esc(f.ph || '')}">${esc((v || []).join('\n'))}</textarea>${hint}</div>`;
+      case 'cat': {
+        const opts = categoryOptions(f, kind, v);
+        const cur = v || opts[0];
+        return `<div class="field"><label for="${id}">${head}</label>
+          <select id="${id}" data-cat-select="${f.k}">${opts.map((c) => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+          <option value="__new__">＋ 新しく入力する</option></select>
+          <input type="text" id="${id}_new" maxlength="30" placeholder="新しい名前" style="margin-top:8px" hidden autocomplete="off">${hint}</div>`;
+      }
+      case 'num':
+        return `<div class="field"><div class="label">${head}</div>
+          ${f.chips ? `<div class="chips" data-chips-for="${f.k}" data-type="num">${f.chips.map((c) => `<button type="button" class="chip" data-v="${c.v}">${esc(c.label)}</button>`).join('')}</div>` : ''}
+          <div class="inline"><input type="number" id="${id}" min="${f.min}" max="${f.max}" inputmode="numeric" value="${v ?? ''}"><span class="unit">${esc(f.unit)}</span></div>${hint}</div>`;
+      case 'date':
+        return `<div class="field"><label for="${id}">${head}</label>
+          <div class="inline"><input type="date" id="${id}" value="${v || ''}">
+          <button type="button" class="btn-text" data-date-today="${f.k}">今日</button>
+          ${f.noClear ? '' : `<button type="button" class="btn-text" data-date-clear="${f.k}">未記録</button>`}</div>${hint}</div>`;
+      case 'pick':
+        return `<div class="field"><div class="label">${head}</div>
+          <div class="chips" data-chips-for="${f.k}" data-type="pick">${f.options.map((o) => `<button type="button" class="chip" data-v="${o.v}">${esc(o.label)}</button>`).join('')}</div>
+          <input type="hidden" id="${id}" value="${esc(v)}">${hint}</div>`;
+      case 'weekdays':
+        return `<div class="field"><div class="label">${head}</div>
+          <div class="chips wd" data-chips-for="${f.k}" data-type="weekdays">
+            <button type="button" class="chip" data-all="1">毎日</button>
+            ${WEEK_JA.map((w, i) => `<button type="button" class="chip" data-v="${i}">${w}</button>`).join('')}
+          </div>
+          <input type="hidden" id="${id}" value="${esc(JSON.stringify(v || []))}">${hint}</div>`;
+      default: return '';
+    }
+  }
+  function syncChips() {
+    document.querySelectorAll('#entryForm [data-chips-for]').forEach((box) => {
+      const inp = $('f_' + box.dataset.chipsFor);
+      const type = box.dataset.type;
+      if (type === 'num') {
+        const v = inp.value === '' ? null : Number(inp.value);
+        box.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.v) === v));
+      } else if (type === 'pick') {
+        box.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c.dataset.v === inp.value));
+      } else {
+        const set = new Set(JSON.parse(inp.value || '[]'));
+        box.querySelectorAll('.chip[data-v]').forEach((c) => c.classList.toggle('active', set.has(Number(c.dataset.v))));
+        box.querySelector('[data-all]').classList.toggle('active', set.size === 0);
+      }
+    });
+  }
+  function readForm(def) {
+    const out = {};
+    for (const f of def.fields) {
+      const el = $('f_' + f.k);
+      let v;
+      switch (f.t) {
+        case 'text':
+          v = el.value.trim().slice(0, f.max);
+          if (f.req && !v) return { err: `${f.label}を入力してください` };
+          break;
+        case 'area':
+          v = splitList(el.value);
+          break;
+        case 'cat':
+          v = el.value === '__new__' ? $('f_' + f.k + '_new').value.trim().slice(0, 30) : el.value;
+          if (!v) return { err: `${f.label}を入力してください` };
+          break;
+        case 'num':
+          if (el.value === '') {
+            if (f.req) return { err: `${f.label}を入力してください` };
+            v = null;
+          } else {
+            v = Number(el.value);
+            if (!Number.isInteger(v) || v < f.min || v > f.max) return { err: `${f.label}は ${f.min}〜${f.max} の整数で入力してください` };
+          }
+          break;
+        case 'date':
+          v = el.value || null;
+          if (v && !isDateStr(v)) return { err: `${f.label}の形式が正しくありません` };
+          if (!v && f.emptyToday) v = state.today;
+          break;
+        case 'pick':
+          v = el.value;
+          break;
+        case 'weekdays': {
+          const arr = JSON.parse(el.value || '[]');
+          v = arr.length === 7 ? [] : arr.sort();
+          break;
+        }
+        default: break;
+      }
+      out[f.k] = v;
+    }
+    return { val: out };
+  }
+  function openSheet(html) {
+    hideToast();
+    $('sheet').innerHTML = html;
+    $('modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheet').scrollTop = 0;
+  }
+  function closeSheet() {
+    $('modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function openForm(kind, id) {
+    const def = FORMS[kind];
+    const item = id ? find(def.coll, id) : null;
+    if (id && !item) return;
+    const vals = item || def.defaults();
+    openSheet(`<div class="sheet-head"><h2>${def.title}を${item ? '編集' : '追加'}</h2><span class="eyebrow">${item ? 'Edit' : 'New'}</span></div>
+      <form id="entryForm" data-kind="${kind}" data-id="${item ? esc(item.id) : ''}" novalidate>
+        <div class="form-error" id="formError" hidden></div>
+        ${def.fields.map((f) => fieldHTML(kind, f, vals[f.k])).join('')}
+        ${def.note ? `<p class="form-note">${esc(def.note(item))}</p>` : ''}
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-act="close-sheet">キャンセル</button>
+          <button type="submit" class="btn primary">保存する</button>
+        </div>
+        ${item ? `<div class="sheet-delete"><button type="button" class="btn danger" data-act="delete-item">この${def.title}を削除</button></div>` : ''}
+      </form>`);
+    syncChips();
+    if (!item) setTimeout(() => { const n = $('f_name'); if (n) n.focus(); }, 60);
+  }
+  function openChooser() {
+    const items = [
+      ['task', 'cycle', '家事', '周期で繰り返す掃除・洗濯など'],
+      ['routine', 'routine', 'ルーティン', '毎日のチェックリスト'],
+      ['stock', 'box', '消耗品', '交換と在庫切れを予測'],
+      ['meal', 'bowl', '献立', '自炊のローテーション'],
+      ['shop', 'cart', '買い物', '買い物リストに追加'],
+    ];
+    openSheet(`<div class="sheet-head"><h2>何を追加しますか</h2><span class="eyebrow">Add</span></div>
+      <div class="chooser">${items.map(([k, ic, t, d]) => `<button data-act="new" data-kind="${k}"><span class="ci">${icon(ic)}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+      <div class="sheet-actions" style="grid-template-columns:1fr;margin-top:12px"><button type="button" class="btn" data-act="close-sheet">閉じる</button></div>`);
+  }
+  function formError(msg) {
+    $('formError').textContent = msg;
+    $('formError').hidden = false;
+    $('sheet').scrollTop = 0;
+  }
+
+  // =========================================================
+  // イベント
+  // =========================================================
   document.addEventListener('click', (e) => {
+    // フォーム内のチップ・ボタン
+    const chip = e.target.closest('#entryForm .chip');
+    if (chip) {
+      const box = chip.closest('[data-chips-for]');
+      const inp = $('f_' + box.dataset.chipsFor);
+      if (box.dataset.type === 'weekdays') {
+        let set = new Set(JSON.parse(inp.value || '[]'));
+        if (chip.dataset.all) set = new Set();
+        else {
+          const d = Number(chip.dataset.v);
+          if (set.has(d)) set.delete(d); else set.add(d);
+          if (set.size === 7) set = new Set();
+        }
+        inp.value = JSON.stringify([...set].sort());
+      } else {
+        inp.value = chip.dataset.v;
+      }
+      syncChips();
+      return;
+    }
+    const dt = e.target.closest('[data-date-today]');
+    if (dt) { $('f_' + dt.dataset.dateToday).value = state.today; return; }
+    const dc = e.target.closest('[data-date-clear]');
+    if (dc) { $('f_' + dc.dataset.dateClear).value = ''; return; }
+
     const el = e.target.closest('[data-act]');
     if (!el) return;
-    const id = el.dataset.id;
+    const { id, kind } = el.dataset;
     switch (el.dataset.act) {
-      case 'done': vibrate(); animateThen(el, 'is-done', 620, () => doDone(id)); break;
-      case 'snooze': animateThen(el, 'is-snoozing', 360, () => doSnooze(id)); break;
-      case 'unsnooze': doUnsnooze(id); break;
-      case 'edit': openForm(id); break;
-      case 'goto-settings': state.view = 'settings'; render(); window.scrollTo(0, 0); break;
+      case 'done':
+        vibrate();
+        animateThen(el, 'is-done', 620, () => (kind === 'stock' ? replaceStock(id) : doneTask(id)));
+        break;
+      case 'snooze': animateThen(el, 'is-snoozing', 360, () => snoozeItem(kind, id)); break;
+      case 'unsnooze': unsnoozeItem(kind, id); break;
+      case 'edit': openForm(kind || 'task', id); break;
+      case 'new': openForm(kind); break;
+      case 'close-sheet': closeSheet(); break;
+      case 'delete-item': {
+        const form = $('entryForm');
+        const def = FORMS[form.dataset.kind];
+        const item = find(def.coll, form.dataset.id);
+        if (!item || !confirm(`「${item.name}」を削除しますか？`)) return;
+        closeSheet();
+        commit(`「${item.name}」を削除しました`, (D) => { D[def.coll] = D[def.coll].filter((x) => x.id !== item.id); });
+        break;
+      }
+      case 'rt-toggle': toggleRoutine(id); break;
+      case 'meal-pick': mealPick(id); break;
+      case 'meal-skip': mealSkip(id); break;
+      case 'meal-shop': mealToShop(id); break;
+      case 'buy': buyStock(id); break;
+      case 'replace': replaceStock(id); break;
+      case 'shop-check': {
+        const x = find('shopping', id);
+        if (x) commit(`「${x.name}」を購入済みにしました`, () => { x.done = true; x.doneAt = state.today; });
+        break;
+      }
+      case 'shop-uncheck': {
+        const x = find('shopping', id);
+        if (x) commit('', () => { x.done = false; x.doneAt = null; });
+        break;
+      }
+      case 'shop-clear': {
+        const n = state.D.shopping.filter((x) => x.done).length;
+        commit(`購入済み ${n}件を消しました`, (D) => { D.shopping = D.shopping.filter((x) => !x.done); });
+        break;
+      }
+      case 'shop-copy':
+        copyText(shoppingText()).then((ok) => showToast(ok ? 'リストをコピーしました' : 'コピーできませんでした'));
+        break;
+      case 'goto': go(el.dataset.view); break;
+      case 'goto-settings': go('settings'); break;
+      case 'goto-tpl': state.tplKind = kind; go('settings'); break;
+      default: break;
     }
   });
+
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-cat-select]');
+    if (!sel) return;
+    const inp = $('f_' + sel.dataset.catSelect + '_new');
+    inp.hidden = sel.value !== '__new__';
+    if (!inp.hidden) inp.focus();
+  });
+  document.addEventListener('input', (e) => {
+    if (e.target.closest('#entryForm') && e.target.type === 'number') syncChips();
+  });
+
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'quickAdd') {
+      e.preventDefault();
+      const name = $('quickName').value.trim().slice(0, 50);
+      if (!name) return;
+      commit(`「${name}」をリストに追加しました`, (D) => {
+        D.shopping.push({ id: uid(), name, qty: '', done: false, doneAt: null, source: 'manual' });
+      });
+      const q = $('quickName');
+      if (q) q.focus();
+      return;
+    }
+    if (e.target.id !== 'entryForm') return;
+    e.preventDefault();
+    const form = e.target;
+    const def = FORMS[form.dataset.kind];
+    const r = readForm(def);
+    if (r.err) { formError(r.err); return; }
+    const id = form.dataset.id;
+    closeSheet();
+    if (id) {
+      commit(`「${r.val.name}」を保存しました`, (D) => {
+        const it = D[def.coll].find((x) => x.id === id);
+        if (!it) return;
+        if (def.beforeUpdate) def.beforeUpdate(it, r.val);
+        Object.assign(it, r.val);
+      });
+    } else {
+      commit(`「${r.val.name}」を追加しました`, (D) => { D[def.coll].push(def.create(r.val)); });
+    }
+  });
+
+  $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeSheet(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) closeSheet(); });
 
   $('soonFold').addEventListener('toggle', () => { state.soonOpen = $('soonFold').open; });
   $('doneFold').addEventListener('toggle', () => { state.doneOpen = $('doneFold').open; });
 
   $('tabbar').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
-    if (!b) return;
-    state.view = b.dataset.view;
-    render();
-    window.scrollTo(0, 0);
+    if (b) go(b.dataset.view);
   });
   $('filterSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-filter]');
     if (!b) return;
     state.filter = b.dataset.filter;
+    render();
+  });
+  $('choresSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-sub]');
+    if (!b) return;
+    state.choresTab = b.dataset.sub;
+    render();
+  });
+  $('shopSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-sub]');
+    if (!b) return;
+    state.shopTab = b.dataset.sub;
+    render();
+  });
+  $('tplSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-tpl-kind]');
+    if (!b) return;
+    state.tplKind = b.dataset.tplKind;
     render();
   });
   $('themeSeg').addEventListener('click', (e) => {
@@ -1097,202 +2129,56 @@
   });
   $('search').addEventListener('input', (e) => {
     state.search = e.target.value;
-    renderList();
+    renderChores();
   });
-  $('fab').addEventListener('click', () => openForm(null));
+  $('fab').addEventListener('click', () => {
+    switch (state.view) {
+      case 'chores': openForm(state.choresTab === 'routine' ? 'routine' : 'task'); break;
+      case 'shop': openForm(state.shopTab === 'stock' ? 'stock' : 'shop'); break;
+      case 'meals': openForm('meal'); break;
+      default: openChooser();
+    }
+  });
 
-  // ===== テンプレート =====
+  // おすすめ項目の追加
   $('tplAddBtn').addEventListener('click', () => {
+    const kind = state.tplKind;
     const idx = [...document.querySelectorAll('#tplList input[data-tpl]:checked:not(:disabled)')].map((c) => Number(c.dataset.tpl));
-    if (idx.length === 0) { showToast('追加する項目を選んでください'); return; }
-    const before = state.tasks.slice();
-    for (const i of idx) {
-      const tp = TEMPLATES[i];
-      state.tasks.push({ id: uid(), type: 'cycle', name: tp.name, category: tp.category, cycle: tp.cycle, last: null, minutes: tp.minutes, snooze: null });
-    }
-    save();
-    render();
-    showToast(`${idx.length}件を追加しました`, () => { state.tasks = before; save(); render(); });
+    if (!idx.length) { showToast('追加する項目を選んでください'); return; }
+    const today = state.today;
+    const make = {
+      task: (tp) => ({ id: uid(), type: 'cycle', name: tp.name, category: tp.category, cycle: tp.cycle, last: null, minutes: tp.minutes, snooze: null }),
+      routine: (tp) => ({ id: uid(), name: tp.name, slot: tp.slot, days: [], created: today }),
+      stock: (tp) => ({ id: uid(), name: tp.name, category: tp.category, days: tp.days, stock: 0, opened: today, lead: 7, buyQty: 1, history: [], snooze: null, lastReplaced: null }),
+      meal: (tp) => ({ id: uid(), name: tp.name, genre: tp.genre, ingredients: tp.ingredients.slice(), last: null }),
+    }[kind];
+    commit(`${idx.length}件を追加しました`, (D) => {
+      for (const i of idx) D[COLL[kind]].push(make(TEMPLATES[kind][i]));
+    });
   });
 
-  // ===== バックアップ =====
+  // バックアップ
   $('copyBtn').addEventListener('click', async () => {
-    const text = $('exportText').value;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('コピーしました');
-    } catch (e) {
-      const ta = $('exportText');
-      ta.focus();
-      ta.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (_) { /* noop */ }
-      showToast(ok ? 'コピーしました' : '自動コピーできませんでした。選択された文字を手動でコピーしてください');
-    }
+    const ok = await copyText($('exportText').value);
+    showToast(ok ? 'コピーしました' : '自動コピーできませんでした。文字を選択して手動でコピーしてください');
   });
   $('importBtn').addEventListener('click', () => {
     const text = $('importText').value.trim();
     if (!text) { showToast('貼り付け欄が空です'); return; }
-    let tasks;
+    let data;
     try {
-      tasks = normalizeTasks(JSON.parse(text));
+      data = normalizeData(JSON.parse(text));
     } catch (e) {
       showToast('読み込めませんでした（バックアップの文字列か確認してください）');
       return;
     }
-    if (!confirm(`${tasks.length}件のタスクを読み込みます。\n今のデータ（${state.tasks.length}件）は置き換わります。よろしいですか？`)) return;
-    const before = state.tasks;
-    state.tasks = tasks;
-    save();
+    const cnt = (d) => d.tasks.length + d.routines.length + d.stocks.length + d.meals.length + d.shopping.length;
+    if (!confirm(`${cnt(data)}件の項目を読み込みます。\n今のデータ（${cnt(state.D)}件）は置き換わります。よろしいですか？`)) return;
     $('importText').value = '';
-    render();
-    showToast(`${tasks.length}件を読み込みました`, () => { state.tasks = before; save(); render(); });
+    commit(`${cnt(data)}件を読み込みました`, () => { state.D = data; });
   });
 
-  // ===== 追加・編集フォーム =====
-  function categories() {
-    const set = new Set(DEFAULT_CATEGORIES);
-    for (const t of state.tasks) set.add(t.category);
-    return [...set];
-  }
-  function renderChips() {
-    const cyc = Number($('fCycle').value);
-    $('cycleChips').innerHTML = CYCLE_PRESETS.map((p) =>
-      `<button type="button" class="chip ${p.days === cyc ? 'active' : ''}" data-cycle="${p.days}">${p.label}</button>`).join('');
-    const mins = $('fMin').value === '' ? null : Number($('fMin').value);
-    $('minChips').innerHTML = MIN_PRESETS.map((m) =>
-      `<button type="button" class="chip ${m === mins ? 'active' : ''}" data-min="${m}">${m}分</button>`).join('');
-  }
-  function openForm(id) {
-    const t = id ? state.tasks.find((x) => x.id === id) : null;
-    if (id && !t) return;
-    hideToast();
-    state.editingId = t ? t.id : null;
-    $('formTitle').textContent = t ? 'タスクを編集' : 'タスクを追加';
-    $('formEyebrow').textContent = t ? 'Edit' : 'New';
-    $('formError').hidden = true;
-    $('fName').value = t ? t.name : '';
-
-    const cats = categories();
-    const current = t ? t.category : cats[0];
-    if (!cats.includes(current)) cats.push(current);
-    $('fCatSel').innerHTML = cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('') +
-      '<option value="__new__">＋ 新しいカテゴリを入力</option>';
-    $('fCatSel').value = current;
-    $('fCatNew').value = '';
-    $('fCatNew').hidden = true;
-
-    $('fCycle').value = t ? t.cycle : 7;
-    $('fLast').value = t && t.last ? t.last : '';
-    $('fMin').value = t ? (t.minutes ?? '') : 10;
-    $('deleteWrap').hidden = !t;
-    renderChips();
-
-    $('modal').hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (!t) setTimeout(() => $('fName').focus(), 50);
-  }
-  function closeForm() {
-    $('modal').hidden = true;
-    document.body.style.overflow = '';
-    state.editingId = null;
-  }
-  function formError(msg) {
-    $('formError').textContent = msg;
-    $('formError').hidden = false;
-    $('modal').querySelector('.sheet').scrollTop = 0;
-  }
-
-  $('fCatSel').addEventListener('change', () => {
-    const isNew = $('fCatSel').value === '__new__';
-    $('fCatNew').hidden = !isNew;
-    if (isNew) $('fCatNew').focus();
-  });
-  $('cycleChips').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cycle]');
-    if (!b) return;
-    $('fCycle').value = b.dataset.cycle;
-    renderChips();
-  });
-  $('minChips').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-min]');
-    if (!b) return;
-    $('fMin').value = b.dataset.min;
-    renderChips();
-  });
-  $('fCycle').addEventListener('input', renderChips);
-  $('fMin').addEventListener('input', renderChips);
-  $('lastTodayBtn').addEventListener('click', () => { $('fLast').value = localDateStr(); });
-  $('lastClearBtn').addEventListener('click', () => { $('fLast').value = ''; });
-  $('cancelBtn').addEventListener('click', closeForm);
-  $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeForm(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) closeForm(); });
-
-  $('taskForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = $('fName').value.trim();
-    if (!name) return formError('名前を入力してください');
-
-    let category = $('fCatSel').value;
-    if (category === '__new__') {
-      category = $('fCatNew').value.trim();
-      if (!category) return formError('新しいカテゴリ名を入力してください');
-    }
-
-    const cycle = Number($('fCycle').value);
-    if (!Number.isInteger(cycle) || cycle < 1 || cycle > 3650) return formError('周期は 1〜3650 の整数（日数）で入力してください');
-
-    const last = $('fLast').value;
-    if (last && !isDateStr(last)) return formError('前回実施日の形式が正しくありません');
-
-    const minRaw = $('fMin').value;
-    let minutes = null;
-    if (minRaw !== '') {
-      minutes = Number(minRaw);
-      if (!Number.isInteger(minutes) || minutes < 0 || minutes > 999) return formError('所要時間は 0〜999 の整数（分）で入力してください');
-    }
-
-    const data = { name: name.slice(0, 50), category: category.slice(0, 30), cycle, last: last || null, minutes };
-    if (state.editingId) {
-      const id = state.editingId;
-      closeForm();
-      mutateWithUndo(id, (t) => {
-        // 前回実施日を変えたら「明日に回す」は解除
-        if (t.last !== data.last) t.snooze = null;
-        Object.assign(t, data);
-      }, `「${data.name}」を保存しました`);
-    } else {
-      const t = { id: uid(), type: 'cycle', ...data, snooze: null };
-      state.tasks.push(t);
-      save();
-      closeForm();
-      render();
-      showToast(`「${t.name}」を追加しました`, () => {
-        state.tasks = state.tasks.filter((x) => x.id !== t.id);
-        save();
-        render();
-      });
-    }
-  });
-
-  $('deleteBtn').addEventListener('click', () => {
-    const id = state.editingId;
-    const idx = state.tasks.findIndex((x) => x.id === id);
-    if (idx < 0) return;
-    const t = state.tasks[idx];
-    if (!confirm(`「${t.name}」を削除しますか？`)) return;
-    state.tasks.splice(idx, 1);
-    save();
-    closeForm();
-    render();
-    showToast(`「${t.name}」を削除しました`, () => {
-      state.tasks.splice(Math.min(idx, state.tasks.length), 0, t);
-      save();
-      render();
-    });
-  });
-
-  // ===== 日付が変わったら再描画（開きっぱなし対策） =====
+  // 日付が変わったら再描画（開きっぱなし対策）
   function refreshIfDayChanged() {
     if (localDateStr() !== state.today) render();
   }
@@ -1302,18 +2188,22 @@
 
   // 別タブで変更されたら取り込む
   window.addEventListener('storage', (e) => {
-    if (e.key === STORE_KEY) { state.tasks = load(); render(); }
+    if (e.key === KEY_V2) { state.D = load().data; render(); }
   });
   // 端末のテーマ切替に追従（ブラウザのバー色）
   if (window.matchMedia) {
     const mq = matchMedia('(prefers-color-scheme: light)');
-    const onChange = () => applyTheme(getTheme());
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    if (mq.addEventListener) mq.addEventListener('change', () => applyTheme(getTheme()));
   }
 
-  // ===== 起動 =====
+  // =========================================================
+  // 起動
+  // =========================================================
   applyTheme(getTheme());
-  state.tasks = load();
+  state.today = localDateStr();
+  const loaded = load();
+  state.D = loaded.data;
+  if (loaded.migrated) save(); // 第1段階のデータを新しい形式で保存（元のデータは残す）
   render();
 })();
 </script>
