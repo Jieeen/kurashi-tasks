@@ -1,0 +1,16 @@
+{
+  "name": "KURASHI｜暮らしの管理",
+  "short_name": "KURASHI",
+  "description": "家事・消耗品・ルーティン・献立をまとめて管理し、今日やることだけを表示します",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0F0C",
+  "theme_color": "#0E0F0C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

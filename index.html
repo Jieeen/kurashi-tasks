@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0F0C" id="metaTheme">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KURASHI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="家事・消耗品・ルーティン・献立をまとめて管理し、今日やることだけを表示します">
 <title>KURASHI｜暮らしの管理</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -522,6 +529,21 @@
   .clear-box .stamp { animation: none; }
   .tabbar button { font-size: 10.5px; }
 
+  .panel { scroll-margin-top: 84px; }
+  .panel ol.steps { margin: 0 0 12px; padding-left: 1.4em; font-size: 13.5px; color: var(--muted); }
+  .panel ol.steps li { margin: 4px 0; }
+  .panel .note-strong {
+    font-size: 13.5px; color: var(--text); border-left: 3px solid var(--due);
+    padding: 8px 12px; background: var(--bg); border-radius: 0 10px 10px 0;
+  }
+  .panel .status-line { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .panel .status-line b { color: var(--text); font-weight: 600; }
+  .panel .acts .btn { flex: 1; min-width: 140px; font-size: 14px; padding: 10px 10px; white-space: nowrap; }
+  details.alt { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  details.alt > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); padding: 6px 0; }
+  details.alt textarea { margin-top: 8px; }
+  details.alt .sub-h { font-size: 13px; font-weight: 700; margin: 14px 0 0; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -583,6 +605,7 @@
     <div class="state" id="todayEmpty" hidden>
       <div class="big">まだ何も登録されていません</div>
       <p>右下の ＋ から追加するか、おすすめ項目をまとめて登録できます。</p>
+      <p>ブラウザで使っていたデータがある場合は、設定の「バックアップ」でファイルから読み込めます。</p>
       <button class="btn primary" data-act="goto-settings">おすすめ項目を見る</button>
     </div>
 
@@ -607,6 +630,10 @@
       <div class="sec-head"><span class="eyebrow">Dinner</span><span class="ttl">今日の献立</span></div>
       <div id="mealToday"></div>
     </div>
+
+    <button class="link-row" id="backupLink" data-act="goto" data-view="settings" data-scroll="backupPanel" hidden>
+      <span class="eyebrow">Backup</span><span class="ttl" id="backupLinkText"></span><svg class="ico"><use href="#i-right"/></svg>
+    </button>
 
     <button class="link-row" id="shopLink" data-act="goto" data-view="shop" hidden>
       <span class="eyebrow">Shop</span><span class="ttl">買い物リスト</span><b id="shopLinkCount">0</b><span>件</span><svg class="ico"><use href="#i-right"/></svg>
@@ -655,7 +682,7 @@
       <div class="eyebrow">01 / Theme</div>
       <h2>表示テーマ</h2>
       <div class="seg" id="themeSeg" style="margin-bottom:0">
-        <button data-theme-opt="auto">端末に合わせる</button>
+        <button data-theme-opt="auto">自動</button>
         <button data-theme-opt="dark">ダーク</button>
         <button data-theme-opt="light">ライト</button>
       </div>
@@ -675,20 +702,37 @@
       <div class="acts"><button class="btn primary" id="tplAddBtn">選んだ項目を追加</button></div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="backupPanel">
       <div class="eyebrow">03 / Backup</div>
-      <h2>バックアップ（書き出し）</h2>
-      <p>データは<strong>このブラウザの中だけ</strong>に保存されています。機種変更や PC との移行時は、この文字列をコピーして移行先の「読み込み」に貼り付けてください。</p>
-      <textarea id="exportText" readonly></textarea>
-      <div class="acts"><button class="btn primary" id="copyBtn">コピーする</button></div>
+      <h2>バックアップ</h2>
+      <p>データは<strong>この端末のこのアプリ（ブラウザ）の中だけ</strong>に保存されています。ファイルに保存しておくと、機種変更や PC への移行、万一データが消えたときに戻せます。iPhone では共有メニューの「"ファイル"に保存」から iCloud Drive に保存できます。</p>
+      <p class="status-line" id="backupStatus"></p>
+      <div class="acts">
+        <button class="btn primary" id="saveFileBtn">ファイルに保存</button>
+        <button class="btn" id="loadFileBtn">ファイルから読み込む</button>
+      </div>
+      <input type="file" id="importFile" hidden>
+      <p style="margin:10px 0 0;font-size:12.5px">読み込むと<strong>今のデータはすべて置き換わります</strong>（直後なら「元に戻す」で取り消せます）。以前の版のバックアップも読み込めます。</p>
+      <details class="alt">
+        <summary>文字列でコピー・貼り付けする（予備の方法）</summary>
+        <div class="sub-h">書き出し</div>
+        <textarea id="exportText" readonly></textarea>
+        <div class="acts"><button class="btn" id="copyBtn">コピーする</button></div>
+        <div class="sub-h">読み込み</div>
+        <textarea id="importText" placeholder='{"version":2,"tasks":[...]}'></textarea>
+        <div class="acts"><button class="btn danger" id="importBtn">読み込んで置き換える</button></div>
+      </details>
     </div>
 
-    <div class="panel">
-      <div class="eyebrow">04 / Restore</div>
-      <h2>読み込み</h2>
-      <p>バックアップの文字列を貼り付けて読み込みます。<strong>今のデータはすべて置き換わります。</strong>以前の版のバックアップも読み込めます。</p>
-      <textarea id="importText" placeholder='{"version":2,"tasks":[...]}'></textarea>
-      <div class="acts"><button class="btn danger" id="importBtn">読み込んで置き換える</button></div>
+    <div class="panel" id="installPanel" hidden>
+      <div class="eyebrow">04 / Install</div>
+      <h2>ホーム画面に追加して使う</h2>
+      <p>ホーム画面に追加すると、アプリのように全画面で起動し、電波がない場所でも開けます。データはアプリ専用の保存場所に入り、Safari の履歴を消しても影響を受けません。</p>
+      <ol class="steps">
+        <li>iPhone（Safari）：画面下の共有ボタン → 「ホーム画面に追加」</li>
+        <li>Android（Chrome）：右上のメニュー → 「ホーム画面に追加」または「アプリをインストール」</li>
+      </ol>
+      <p class="note-strong"><strong>iPhone では、今のデータはホーム画面のアプリに自動では引き継がれません。</strong>追加する前に上の「ファイルに保存」でバックアップし、ホーム画面のアプリを開いてから「ファイルから読み込む」を行ってください。</p>
     </div>
 
     <div class="panel">
@@ -825,6 +869,7 @@
     doneOpen: false,
     justToggled: null,
     freshClear: false,
+    persisted: null,
   };
 
   // =========================================================
@@ -1358,6 +1403,13 @@
     $('mealSec').hidden = D.meals.length === 0;
     if (D.meals.length) $('mealToday').innerHTML = mealCardHTML();
 
+    // バックアップの声かけ
+    const lb = getLastBackup();
+    const since = lb ? diffDays(state.today, lb) : null;
+    const needBackup = !!hasAny && (since === null || since >= 14);
+    $('backupLink').hidden = !needBackup;
+    if (needBackup) $('backupLinkText').textContent = since === null ? 'まだバックアップしていません' : `前回のバックアップから ${since}日`;
+
     // 買い物リストへの導線
     const sc = shopCount();
     $('shopLink').hidden = sc === 0;
@@ -1558,8 +1610,12 @@
       </label>`;
     }).join('');
     $('tplAddBtn').disabled = list.every((tp) => names.has(tp.name));
-    $('exportText').value = JSON.stringify({ version: DATA_VERSION, exportedAt: new Date().toISOString(), ...D }, null, 2);
-    $('statsLine').textContent = `家事 ${D.tasks.length} · ルーティン ${D.routines.length} · 消耗品 ${D.stocks.length} · 献立 ${D.meals.length} · 買い物 ${D.shopping.length}`;
+    $('exportText').value = backupJSON();
+    const lb = getLastBackup();
+    $('backupStatus').innerHTML = `最終バックアップ：<b>${lb ? esc(fmtMD(lb)) + (lb === state.today ? '（今日）' : `（${diffDays(state.today, lb)}日前）`) : 'まだありません'}</b>`;
+    $('installPanel').hidden = isStandalone();
+    $('statsLine').innerHTML = `家事 ${D.tasks.length} · ルーティン ${D.routines.length} · 消耗品 ${D.stocks.length} · 献立 ${D.meals.length} · 買い物 ${D.shopping.length}<br>`
+      + `起動方法：${isStandalone() ? 'ホーム画面のアプリ' : 'ブラウザ'} · 保存の保護：${state.persisted === true ? '有効' : state.persisted === false ? 'ブラウザ任せ' : '不明'}`;
     applyTheme(getTheme());
   }
 
@@ -1592,6 +1648,24 @@
     render();
     window.scrollTo(0, 0);
   }
+
+  // =========================================================
+  // バックアップ日・起動方法
+  // =========================================================
+  const BACKUP_KEY = 'kurashi.lastBackup';
+  const backupJSON = () => JSON.stringify({ version: DATA_VERSION, exportedAt: new Date().toISOString(), ...state.D }, null, 2);
+  function getLastBackup() {
+    try {
+      const v = localStorage.getItem(BACKUP_KEY);
+      return isDateStr(v) ? v : null;
+    } catch (_) { return null; }
+  }
+  function markBackedUp() {
+    try { localStorage.setItem(BACKUP_KEY, localDateStr()); } catch (_) { /* 保存できない環境 */ }
+    render();
+  }
+  const isTouch = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  const isStandalone = () => !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
 
   // =========================================================
   // テーマ
@@ -2037,7 +2111,10 @@
       case 'shop-copy':
         copyText(shoppingText()).then((ok) => showToast(ok ? 'リストをコピーしました' : 'コピーできませんでした'));
         break;
-      case 'goto': go(el.dataset.view); break;
+      case 'goto':
+        go(el.dataset.view);
+        if (el.dataset.scroll && $(el.dataset.scroll)) $(el.dataset.scroll).scrollIntoView({ block: 'start' });
+        break;
       case 'goto-settings': go('settings'); break;
       case 'goto-tpl': state.tplKind = kind; go('settings'); break;
       default: break;
@@ -2157,25 +2234,76 @@
     });
   });
 
-  // バックアップ
+  // =========================================================
+  // バックアップ（ファイル／文字列）
+  // =========================================================
+  async function saveBackupFile() {
+    const name = `kurashi-backup-${state.today}.json`;
+    const json = backupJSON();
+    const blob = new Blob([json], { type: 'application/json' });
+    let file = null;
+    try { file = new File([blob], name, { type: 'application/json' }); } catch (_) { /* 古いブラウザ */ }
+    // スマホは共有メニュー（iPhone は「"ファイル"に保存」で iCloud Drive へ）、PC はダウンロード
+    if (file && isTouch() && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'KURASHI バックアップ' });
+        markBackedUp();
+        showToast('バックアップを保存しました');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return; // 共有メニューを閉じただけ
+      }
+    }
+    downloadBlob(blob, name);
+    markBackedUp();
+    showToast(`${name} を保存しました`);
+  }
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  // 文字列（ファイルの中身・貼り付け）から読み込む
+  function importFromText(text) {
+    let data;
+    try {
+      data = normalizeData(JSON.parse(text));
+    } catch (e) {
+      showToast('読み込めませんでした（このアプリのバックアップか確認してください）');
+      return false;
+    }
+    const cnt = (d) => d.tasks.length + d.routines.length + d.stocks.length + d.meals.length + d.shopping.length;
+    if (!confirm(`${cnt(data)}件の項目を読み込みます。\n今のデータ（${cnt(state.D)}件）は置き換わります。よろしいですか？`)) return false;
+    commit(`${cnt(data)}件を読み込みました`, () => { state.D = data; });
+    return true;
+  }
+  $('saveFileBtn').addEventListener('click', () => { saveBackupFile(); });
+  $('loadFileBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = ''; // 同じファイルをもう一度選べるようにする
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { showToast('ファイルが大きすぎます（5MBまで）'); return; }
+    try {
+      importFromText(await f.text());
+    } catch (_) {
+      showToast('ファイルを読み込めませんでした');
+    }
+  });
   $('copyBtn').addEventListener('click', async () => {
     const ok = await copyText($('exportText').value);
+    if (ok) markBackedUp();
     showToast(ok ? 'コピーしました' : '自動コピーできませんでした。文字を選択して手動でコピーしてください');
   });
   $('importBtn').addEventListener('click', () => {
     const text = $('importText').value.trim();
     if (!text) { showToast('貼り付け欄が空です'); return; }
-    let data;
-    try {
-      data = normalizeData(JSON.parse(text));
-    } catch (e) {
-      showToast('読み込めませんでした（バックアップの文字列か確認してください）');
-      return;
-    }
-    const cnt = (d) => d.tasks.length + d.routines.length + d.stocks.length + d.meals.length + d.shopping.length;
-    if (!confirm(`${cnt(data)}件の項目を読み込みます。\n今のデータ（${cnt(state.D)}件）は置き換わります。よろしいですか？`)) return;
-    $('importText').value = '';
-    commit(`${cnt(data)}件を読み込みました`, () => { state.D = data; });
+    if (importFromText(text)) $('importText').value = '';
   });
 
   // 日付が変わったら再描画（開きっぱなし対策）
@@ -2205,6 +2333,18 @@
   state.D = loaded.data;
   if (loaded.migrated) save(); // 第1段階のデータを新しい形式で保存（元のデータは残す）
   render();
+
+  // ブラウザに「このデータは消さないでほしい」と依頼する（対応ブラウザのみ。結果は設定画面に表示）
+  if (navigator.storage && navigator.storage.persisted) {
+    navigator.storage.persisted()
+      .then((p) => (p || !navigator.storage.persist ? p : navigator.storage.persist()))
+      .then((p) => { state.persisted = !!p; if (state.view === 'settings') render(); })
+      .catch(() => { /* 非対応 */ });
+  }
+  // オフラインで開けるようにする（http/https で開いたときのみ）
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => { /* 失敗してもアプリは動く */ }); });
+  }
 })();
 </script>
 </body>
