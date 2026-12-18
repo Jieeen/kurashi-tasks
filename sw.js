@@ -5,7 +5,7 @@
  * - フォント（Google Fonts）は保存済みを使いつつ、裏で更新する。
  * ※ データ（タスク等）は扱わない。データはアプリの保存領域（localStorage）にある。
  */
-const VERSION = 'kurashi-shell-v1';
+const VERSION = 'kurashi-shell-v2';
 const FONT_CACHE = 'kurashi-fonts-v1';
 const SHELL = [
   './',

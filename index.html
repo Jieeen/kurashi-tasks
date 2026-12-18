@@ -99,49 +99,84 @@
   }
   .topbar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand svg { width: 22px; height: 22px; }
+  .brand svg { width: 24px; height: 24px; overflow: visible; }
+  .brand .mark-sat { transform-box: view-box; transform-origin: 50% 50%; animation: orbit 24s linear infinite; animation-delay: -3s; }
+  .brand .mark-sat circle { fill: var(--accent-strong); filter: drop-shadow(0 0 3px var(--accent-strong)); }
   .brand-name { font-family: var(--mono); font-weight: 600; letter-spacing: .22em; font-size: 14px; }
   .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .08em; margin-left: 2px; }
   .topbar .date { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .08em; }
 
   main { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; }
 
-  /* ===== ヒーロー（今日の負荷） ===== */
+  /* ===== ヒーロー（今日の概要） ===== */
   .hero {
-    position: relative; overflow: hidden;
-    border: 1px solid var(--line); border-radius: 22px;
-    background:
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 22px 22px,
-      var(--surface);
-    padding: 20px; margin-bottom: 14px;
-    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+    position: relative; overflow: hidden; isolation: isolate;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: var(--surface);
+    padding: 14px 20px 20px; margin-bottom: 14px;
   }
-  .ring-wrap { position: relative; width: 112px; height: 112px; }
-  .ring { width: 112px; height: 112px; transform: rotate(-90deg); }
-  .ring circle { fill: none; stroke-width: 7; }
-  .ring .track { stroke: var(--line); }
-  .ring .bar {
-    stroke: var(--accent-strong); stroke-linecap: round;
-    transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1);
+  /* 縁にかすかな光 */
+  .hero::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 1; pointer-events: none;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--accent-strong) 50%, transparent), transparent 32%, transparent 68%, color-mix(in srgb, var(--glow2) 45%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
   }
-  .ring .ticks { stroke: var(--faint); stroke-width: 2; stroke-dasharray: 1 10.99; opacity: .6; }
+  /* ゆっくり漂うオーロラ */
+  .aurora { position: absolute; inset: -30%; z-index: -1; pointer-events: none; filter: blur(38px); opacity: .5; transition: opacity 1s; }
+  .aurora i { position: absolute; width: 60%; height: 60%; border-radius: 50%; will-change: transform; }
+  .aurora i:nth-child(1) { left: 2%; top: 8%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 68%); animation: drift1 19s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { left: 45%; top: 40%; background: radial-gradient(circle, color-mix(in srgb, var(--glow2) 65%, transparent), transparent 68%); animation: drift2 23s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(38%, 22%) scale(1.25); } }
+  @keyframes drift2 { to { transform: translate(-42%, -26%) scale(.85); } }
+  :root[data-mode="light"] .aurora { opacity: .3; }
+  .hero.is-clear .aurora { opacity: .9; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; min-height: 22px; }
+  .moon { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .moon svg { width: 16px; height: 16px; flex: none; }
+  .moon .dk { fill: color-mix(in srgb, var(--text) 14%, transparent); }
+  .moon .lt { fill: var(--text); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--text) 55%, transparent)); }
+  :root[data-mode="light"] .moon .lt { fill: #C99A1E; filter: none; }
+  .hero-body { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+  .ring-wrap { position: relative; width: 124px; height: 124px; }
+  .ring { width: 124px; height: 124px; overflow: visible; }
+  .ring .orbit { fill: none; stroke: color-mix(in srgb, var(--text) 18%, transparent); stroke-width: .8; stroke-dasharray: 1 3.2; }
+  .ring .satellite { transform-box: view-box; transform-origin: 50% 50%; animation: orbit 14s linear infinite; }
+  .ring .satellite circle { fill: var(--accent-strong); filter: drop-shadow(0 0 4px var(--accent-strong)); }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  .ring .seg { fill: none; stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 6; transition: stroke .4s; }
+  .ring .seg.on { stroke: var(--accent-strong); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent-strong) 70%, transparent)); }
+  .ring .seg.lit { animation: segLit .9s ease-out; }
+  @keyframes segLit { 0% { stroke-width: 10; opacity: .4; } 100% { stroke-width: 6; opacity: 1; } }
   .ring-label {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; font-family: var(--mono);
   }
-  .ring-label b { font-size: 26px; font-weight: 600; line-height: 1; }
-  .ring-label span { font-size: 11px; color: var(--muted); letter-spacing: .1em; margin-top: 4px; }
-  .hero-big { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 2px; }
-  .hero-big b { font-family: var(--mono); font-size: 64px; line-height: .95; font-weight: 600; letter-spacing: -.03em; }
-  .hero-big span { font-size: 16px; color: var(--muted); }
-  .hero-sub { font-size: 14px; color: var(--muted); }
-  .hero-sub b { font-family: var(--mono); color: var(--text); font-weight: 600; font-size: 16px; }
-  .hero.is-clear .ring .bar { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-strong) 60%, transparent)); }
+  .ring-label b { font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .ring-label span { font-size: 10.5px; color: var(--muted); letter-spacing: .12em; margin-top: 5px; }
+  .hero-label { font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+  .hero-big { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; }
+  .hero-big b {
+    font-family: var(--mono); font-size: 68px; line-height: .9; font-weight: 500; letter-spacing: -.05em;
+    background: linear-gradient(175deg, var(--text) 35%, color-mix(in srgb, var(--text) 30%, transparent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-big span { font-size: 15px; color: var(--muted); }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .pill svg { width: 13px; height: 13px; }
+  .pill b { font-family: var(--mono); color: var(--text); font-weight: 600; }
   .hero.just-cleared { animation: heroPulse 1.1s ease-out; }
   @keyframes heroPulse {
     0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-strong) 55%, transparent); }
     100% { box-shadow: 0 0 0 18px transparent; }
+  }
+  @media (min-width: 600px) {
+    .ring-wrap, .ring { width: 140px; height: 140px; }
   }
 
   /* ===== 絞り込み ===== */
@@ -290,7 +325,7 @@
     display: grid; place-items: center;
   }
   input[type=checkbox]:checked {
-    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E0F0C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat;
+    background: var(--accent) var(--check-img) center / 16px no-repeat;
     border-color: var(--accent);
   }
 
@@ -401,8 +436,8 @@
   .warn { border: 1px solid var(--over); color: var(--over); padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 14px; }
 
   @media (min-width: 600px) {
-    .hero { padding: 26px; }
-    .hero-big b { font-size: 76px; }
+    .hero { padding: 18px 26px 26px; }
+    .hero-big b { font-size: 78px; }
   }
   /* =========================================================
      第2・3段階の追加スタイル
@@ -544,6 +579,33 @@
   details.alt textarea { margin-top: 8px; }
   details.alt .sub-h { font-size: 13px; font-weight: 700; margin: 14px 0 0; }
 
+  /* 見た目の設定 */
+  .pref-row { margin-top: 16px; }
+  .pref-row:first-of-type { margin-top: 10px; }
+  .pref-label { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px 10px; }
+  .sw-item {
+    position: relative; border: 0; background: none; padding: 0; min-width: 46px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted);
+  }
+  .sw-item .swatch {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--c); display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 1px var(--line); transition: transform .15s;
+  }
+  .sw-item:active .swatch { transform: scale(.92); }
+  .sw-item.active .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  .sw-item.active small { color: var(--text); font-weight: 700; }
+  .sw-item.custom .swatch { background: conic-gradient(#ff5d4f, #ffb020, #c6f432, #3ee6d2, #5cb8ff, #a98bff, #ff7eb6, #ff5d4f); }
+  .sw-item.custom.active .swatch::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--bg); }
+  .sw-item input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+  .tpl-tools { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 4px; }
+  .tpl-tools .mono { font-size: 12px; color: var(--muted); }
+
+  /* iPhone のホーム画面アプリで、ページが画面より短いと下のメニューが浮いて見える現象への対策 */
+  @media (display-mode: standalone) {
+    html { min-height: calc(100% + env(safe-area-inset-top)); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -554,6 +616,8 @@
 <!-- アイコン定義（絵文字は使わず、線のアイコンで統一） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.3V20h12.4V9.3"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 10.5h10.4L20.5 7.5H6.6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
   <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 8c0-1.4 1-1.8 1-3.2M12 8c0-1.4 1-1.8 1-3.2M15.5 8c0-1.4 1-1.8 1-3.2"/></symbol>
@@ -572,8 +636,9 @@
   <div class="topbar-in">
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="41 12.4" transform="rotate(-70 12 12)"/>
-        <circle cx="12" cy="12" r="2.6" fill="var(--accent-strong)"/>
+        <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/>
+        <circle cx="12" cy="12" r="3.3" fill="currentColor"/>
+        <g class="mark-sat"><circle cx="12" cy="3.6" r="2.3"/></g>
       </svg>
       <span class="brand-name">KURASHI</span><span class="brand-sub">暮らしの管理</span>
     </div>
@@ -587,18 +652,28 @@
   <!-- ========== 今日 ========== -->
   <section id="view-today" class="view">
     <div class="hero" id="hero">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 112 112" aria-hidden="true">
-          <circle class="ticks" cx="56" cy="56" r="49"/>
-          <circle class="track" cx="56" cy="56" r="42"/>
-          <circle class="bar" id="ringBar" cx="56" cy="56" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
-        </svg>
-        <div class="ring-label"><b id="ringPct">0%</b><span id="ringSub">0 / 0</span></div>
+      <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+      <div class="hero-top">
+        <span class="eyebrow" id="heroEyebrow">Today</span>
+        <span class="moon" id="moon"></span>
       </div>
-      <div>
-        <div class="eyebrow" id="heroEyebrow">Today · 残り</div>
-        <div class="hero-big"><b id="sumCount">0</b><span>件</span></div>
-        <div class="hero-sub">家事の目安 <b id="sumMinutes">0</b> 分　·　完了 <b id="doneCount">0</b></div>
+      <div class="hero-body">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="orbit" cx="60" cy="60" r="57"/>
+            <g id="ringSegs"></g>
+            <g class="satellite"><circle cx="60" cy="3" r="2.6"/></g>
+          </svg>
+          <div class="ring-label"><b id="ringPct">0%</b><span id="ringSub">0 / 0</span></div>
+        </div>
+        <div>
+          <div class="hero-label">残り</div>
+          <div class="hero-big"><b id="sumCount">0</b><span>件</span></div>
+          <div class="hero-pills">
+            <span class="pill"><svg class="ico"><use href="#i-clock"/></svg>目安 <b id="sumMinutes">0</b>分</span>
+            <span class="pill"><svg class="ico"><use href="#i-check"/></svg>完了 <b id="doneCount">0</b></span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -679,13 +754,25 @@
   <!-- ========== 設定 ========== -->
   <section id="view-settings" class="view" hidden>
     <div class="panel">
-      <div class="eyebrow">01 / Theme</div>
-      <h2>表示テーマ</h2>
-      <div class="seg" id="themeSeg" style="margin-bottom:0">
-        <button data-theme-opt="auto">自動</button>
-        <button data-theme-opt="dark">ダーク</button>
-        <button data-theme-opt="light">ライト</button>
+      <div class="eyebrow">01 / Appearance</div>
+      <h2>見た目</h2>
+      <div class="pref-row">
+        <div class="pref-label">テーマ</div>
+        <div class="seg" id="themeSeg" style="margin-bottom:0">
+          <button data-theme-opt="auto">自動</button>
+          <button data-theme-opt="dark">ダーク</button>
+          <button data-theme-opt="light">ライト</button>
+        </div>
       </div>
+      <div class="pref-row">
+        <div class="pref-label">アクセントカラー</div>
+        <div class="swatches" id="accentSwatches"></div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-label">背景のトーン</div>
+        <div class="swatches" id="toneSwatches"></div>
+      </div>
+      <div class="acts"><button class="btn" data-act="reset-look">はじめの色に戻す</button></div>
     </div>
 
     <div class="panel">
@@ -698,6 +785,7 @@
         <button data-tpl-kind="meal">献立</button>
       </div>
       <p id="tplNote"></p>
+      <div class="tpl-tools"><span class="mono" id="tplCount"></span><button type="button" class="btn-text" id="tplAllBtn">すべて選択</button></div>
       <div id="tplList"></div>
       <div class="acts"><button class="btn primary" id="tplAddBtn">選んだ項目を追加</button></div>
     </div>
@@ -705,21 +793,19 @@
     <div class="panel" id="backupPanel">
       <div class="eyebrow">03 / Backup</div>
       <h2>バックアップ</h2>
-      <p>データは<strong>この端末のこのアプリ（ブラウザ）の中だけ</strong>に保存されています。ファイルに保存しておくと、機種変更や PC への移行、万一データが消えたときに戻せます。iPhone では共有メニューの「"ファイル"に保存」から iCloud Drive に保存できます。</p>
       <p class="status-line" id="backupStatus"></p>
       <div class="acts">
         <button class="btn primary" id="saveFileBtn">ファイルに保存</button>
         <button class="btn" id="loadFileBtn">ファイルから読み込む</button>
       </div>
       <input type="file" id="importFile" hidden>
-      <p style="margin:10px 0 0;font-size:12.5px">読み込むと<strong>今のデータはすべて置き換わります</strong>（直後なら「元に戻す」で取り消せます）。以前の版のバックアップも読み込めます。</p>
       <details class="alt">
         <summary>文字列でコピー・貼り付けする（予備の方法）</summary>
         <div class="sub-h">書き出し</div>
         <textarea id="exportText" readonly></textarea>
         <div class="acts"><button class="btn" id="copyBtn">コピーする</button></div>
         <div class="sub-h">読み込み</div>
-        <textarea id="importText" placeholder='{"version":2,"tasks":[...]}'></textarea>
+        <textarea id="importText"></textarea>
         <div class="acts"><button class="btn danger" id="importBtn">読み込んで置き換える</button></div>
       </details>
     </div>
@@ -727,7 +813,6 @@
     <div class="panel" id="installPanel" hidden>
       <div class="eyebrow">04 / Install</div>
       <h2>ホーム画面に追加して使う</h2>
-      <p>ホーム画面に追加すると、アプリのように全画面で起動し、電波がない場所でも開けます。データはアプリ専用の保存場所に入り、Safari の履歴を消しても影響を受けません。</p>
       <ol class="steps">
         <li>iPhone（Safari）：画面下の共有ボタン → 「ホーム画面に追加」</li>
         <li>Android（Chrome）：右上のメニュー → 「ホーム画面に追加」または「アプリをインストール」</li>
@@ -738,7 +823,6 @@
     <div class="panel">
       <div class="eyebrow">05 / About</div>
       <h2>このアプリについて</h2>
-      <p>家事は「前回やった日から◯日」、消耗品は「1個が何日もつか」で次の予定を計算します。消耗品は交換するたびに実際の日数を記録し、目安を自動で調整します。</p>
       <p class="mono" id="statsLine" style="margin:0"></p>
     </div>
   </section>
@@ -749,7 +833,7 @@
 <nav class="tabbar">
   <div class="tabbar-in" id="tabbar" style="grid-template-columns:repeat(5,1fr)">
     <button data-view="today" class="active"><svg class="ico"><use href="#i-today"/></svg>今日</button>
-    <button data-view="chores"><svg class="ico"><use href="#i-cycle"/></svg>家事</button>
+    <button data-view="chores"><svg class="ico"><use href="#i-house"/></svg>家事</button>
     <button data-view="shop"><svg class="ico"><use href="#i-cart"/></svg>買い物<span class="tab-badge" id="shopBadge" hidden></span></button>
     <button data-view="meals"><svg class="ico"><use href="#i-bowl"/></svg>ごはん</button>
     <button data-view="settings"><svg class="ico"><use href="#i-gear"/></svg>設定</button>
@@ -779,9 +863,9 @@
   const DATA_VERSION = 2;
   const VIEWS = ['today', 'chores', 'shop', 'meals', 'settings'];
 
-  const TASK_CATS = ['掃除', '洗濯', 'キッチン', '日用品'];
-  const STOCK_CATS = ['日用品', '洗剤', '衛生用品', 'キッチン'];
-  const GENRES = ['肉料理', '魚料理', '丼・ごはん', '麺', '鍋・汁物'];
+  const TASK_CATS = ['掃除', '洗濯', 'キッチン', '日用品', '身だしなみ', '住まい'];
+  const STOCK_CATS = ['日用品', '洗剤', '衛生用品', 'キッチン', '食品'];
+  const GENRES = ['肉料理', '魚料理', '丼・ごはん', '麺', '鍋・汁物', 'その他'];
   const CYCLE_PRESETS = [
     { days: 1, label: '毎日' }, { days: 3, label: '3日' }, { days: 7, label: '1週間' },
     { days: 14, label: '2週間' }, { days: 30, label: '1か月' }, { days: 90, label: '3か月' },
@@ -795,54 +879,199 @@
   ];
   const WEEK_JA = ['日', '月', '火', '水', '木', '金', '土'];
   const WEEK_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  const RING_LEN = 2 * Math.PI * 42;
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const TEMPLATES = {
     task: [
+      // 掃除
       { name: 'お風呂掃除', category: '掃除', cycle: 7, minutes: 15 },
       { name: 'トイレ掃除', category: '掃除', cycle: 7, minutes: 10 },
       { name: '掃除機がけ', category: '掃除', cycle: 3, minutes: 15 },
-      { name: 'キッチンの排水口', category: 'キッチン', cycle: 7, minutes: 5 },
-      { name: 'シーツ・枕カバーの洗濯', category: '洗濯', cycle: 14, minutes: 10 },
-      { name: '洗濯槽の掃除', category: '洗濯', cycle: 30, minutes: 10 },
-      { name: '冷蔵庫の整理', category: 'キッチン', cycle: 14, minutes: 15 },
+      { name: '床の拭き掃除', category: '掃除', cycle: 7, minutes: 20 },
+      { name: '洗面台の掃除', category: '掃除', cycle: 7, minutes: 10 },
+      { name: '鏡・水栓をみがく', category: '掃除', cycle: 7, minutes: 5 },
+      { name: '浴室の排水口', category: '掃除', cycle: 7, minutes: 5 },
+      { name: '浴室のカビ取り', category: '掃除', cycle: 30, minutes: 20 },
+      { name: 'トイレのタンク・換気扇', category: '掃除', cycle: 60, minutes: 15 },
+      { name: '玄関の掃除', category: '掃除', cycle: 14, minutes: 10 },
+      { name: '窓ふき', category: '掃除', cycle: 60, minutes: 30 },
+      { name: '網戸の掃除', category: '掃除', cycle: 90, minutes: 30 },
+      { name: 'ベランダの掃除', category: '掃除', cycle: 60, minutes: 20 },
+      { name: '照明・家電のほこり取り', category: '掃除', cycle: 30, minutes: 10 },
+      { name: 'ゴミ箱の掃除', category: '掃除', cycle: 30, minutes: 10 },
       { name: '換気扇の掃除', category: '掃除', cycle: 90, minutes: 30 },
       { name: 'エアコンのフィルター掃除', category: '掃除', cycle: 30, minutes: 15 },
+      { name: '掃除機のフィルター掃除', category: '掃除', cycle: 30, minutes: 10 },
+      { name: '空気清浄機のフィルター掃除', category: '掃除', cycle: 30, minutes: 10 },
+      { name: '加湿器の掃除', category: '掃除', cycle: 7, minutes: 15 },
+      // キッチン
+      { name: 'キッチンの排水口', category: 'キッチン', cycle: 7, minutes: 5 },
+      { name: 'シンクをみがく', category: 'キッチン', cycle: 7, minutes: 10 },
+      { name: 'コンロまわりの掃除', category: 'キッチン', cycle: 7, minutes: 10 },
+      { name: '電子レンジの掃除', category: 'キッチン', cycle: 14, minutes: 10 },
+      { name: '魚焼きグリルの掃除', category: 'キッチン', cycle: 14, minutes: 15 },
+      { name: 'まな板・ふきんの漂白', category: 'キッチン', cycle: 7, minutes: 5 },
+      { name: '炊飯器の内ぶた洗い', category: 'キッチン', cycle: 7, minutes: 5 },
+      { name: '冷蔵庫の整理', category: 'キッチン', cycle: 14, minutes: 15 },
+      { name: '冷凍庫の整理', category: 'キッチン', cycle: 30, minutes: 15 },
+      { name: '食品の賞味期限チェック', category: 'キッチン', cycle: 14, minutes: 10 },
+      { name: 'スポンジの交換', category: 'キッチン', cycle: 30, minutes: 1 },
+      // 洗濯
+      { name: 'シーツ・枕カバーの洗濯', category: '洗濯', cycle: 14, minutes: 10 },
+      { name: '洗濯槽の掃除', category: '洗濯', cycle: 30, minutes: 10 },
+      { name: '洗濯機の糸くずフィルター', category: '洗濯', cycle: 7, minutes: 3 },
+      { name: 'バスマットの洗濯', category: '洗濯', cycle: 7, minutes: 5 },
+      { name: '布団を干す', category: '洗濯', cycle: 14, minutes: 10 },
+      { name: '枕を干す・洗う', category: '洗濯', cycle: 30, minutes: 10 },
+      { name: 'カーテンの洗濯', category: '洗濯', cycle: 180, minutes: 30 },
+      { name: 'タオルの入れ替え', category: '洗濯', cycle: 180, minutes: 10 },
+      { name: '衣替え', category: '洗濯', cycle: 180, minutes: 60 },
+      // 日用品・身だしなみ・住まい
       { name: '歯ブラシの交換', category: '日用品', cycle: 30, minutes: 1 },
+      { name: '爪を切る', category: '身だしなみ', cycle: 7, minutes: 5 },
+      { name: '靴の手入れ', category: '身だしなみ', cycle: 30, minutes: 15 },
+      { name: '髪を切る', category: '身だしなみ', cycle: 45, minutes: 60 },
+      { name: '観葉植物の水やり', category: '住まい', cycle: 3, minutes: 5 },
+      { name: '郵便物・書類の整理', category: '住まい', cycle: 14, minutes: 15 },
+      { name: '財布・カバンの整理', category: '住まい', cycle: 14, minutes: 5 },
+      { name: '浄水器カートリッジの交換', category: '住まい', cycle: 90, minutes: 5 },
+      { name: '火災報知器の点検', category: '住まい', cycle: 180, minutes: 5 },
+      { name: '不用品の整理', category: '住まい', cycle: 90, minutes: 30 },
     ],
     routine: [
       { name: '歯磨き（朝）', slot: 'morning' },
       { name: '洗顔', slot: 'morning' },
       { name: 'ベッドを整える', slot: 'morning' },
+      { name: '水を1杯飲む', slot: 'morning' },
+      { name: '体重を測る', slot: 'morning' },
+      { name: '換気をする', slot: 'morning' },
+      { name: '天気と予定の確認', slot: 'morning' },
+      { name: 'スキンケア（朝）', slot: 'morning' },
+      { name: '薬・サプリを飲む', slot: 'morning' },
+      { name: '植物に水をやる', slot: 'morning' },
+      { name: '昼食後の歯磨き', slot: 'noon' },
+      { name: '水分補給', slot: 'noon' },
+      { name: '少し歩く', slot: 'noon' },
       { name: '食器を洗う', slot: 'evening' },
       { name: 'シンクを空にする', slot: 'evening' },
+      { name: '洗濯物を取り込む', slot: 'evening' },
+      { name: 'ゴミをまとめる', slot: 'evening' },
+      { name: '床の物を片付ける', slot: 'evening' },
+      { name: 'お風呂に入る', slot: 'evening' },
+      { name: 'お弁当・朝食の準備', slot: 'evening' },
       { name: '明日の準備', slot: 'bed' },
       { name: '歯磨き（夜）', slot: 'bed' },
+      { name: 'デンタルフロス', slot: 'bed' },
+      { name: 'スキンケア（夜）', slot: 'bed' },
+      { name: 'ストレッチ', slot: 'bed' },
+      { name: '日記を書く', slot: 'bed' },
+      { name: 'スマホを充電する', slot: 'bed' },
+      { name: 'アラームをセット', slot: 'bed' },
+      { name: '家計簿をつける', slot: 'any' },
+      { name: '郵便受けを確認', slot: 'any' },
+      { name: '5分だけ片付け', slot: 'any' },
     ],
     stock: [
+      // 日用品
       { name: 'トイレットペーパー（1パック）', category: '日用品', days: 30 },
       { name: 'ティッシュ（1箱）', category: '日用品', days: 14 },
+      { name: 'ウェットティッシュ', category: '日用品', days: 21 },
+      { name: '掃除用シート', category: '日用品', days: 30 },
+      { name: 'マスク（1箱）', category: '日用品', days: 30 },
+      { name: '消臭剤', category: '日用品', days: 60 },
+      { name: '除湿剤', category: '日用品', days: 60 },
+      { name: '防虫剤', category: '日用品', days: 180 },
+      { name: '電池', category: '日用品', days: 180 },
+      // 洗剤
       { name: '食器用洗剤', category: '洗剤', days: 45 },
       { name: '洗濯用洗剤', category: '洗剤', days: 30 },
+      { name: '柔軟剤', category: '洗剤', days: 30 },
+      { name: '漂白剤', category: '洗剤', days: 60 },
+      { name: '食洗機用洗剤', category: '洗剤', days: 45 },
+      { name: 'お風呂用洗剤', category: '洗剤', days: 45 },
+      { name: 'トイレ用洗剤', category: '洗剤', days: 60 },
+      // 衛生用品
       { name: 'シャンプー', category: '衛生用品', days: 60 },
+      { name: 'コンディショナー', category: '衛生用品', days: 60 },
       { name: 'ボディソープ', category: '衛生用品', days: 60 },
-      { name: '歯磨き粉', category: '衛生用品', days: 30 },
       { name: 'ハンドソープ', category: '衛生用品', days: 45 },
+      { name: '洗顔料', category: '衛生用品', days: 45 },
+      { name: '化粧水', category: '衛生用品', days: 45 },
+      { name: '歯磨き粉', category: '衛生用品', days: 30 },
+      { name: 'デンタルフロス', category: '衛生用品', days: 45 },
+      { name: '綿棒', category: '衛生用品', days: 90 },
+      { name: 'カミソリの替刃', category: '衛生用品', days: 30 },
+      { name: 'ハンドクリーム', category: '衛生用品', days: 45 },
+      // キッチン
       { name: 'ゴミ袋（1パック）', category: 'キッチン', days: 30 },
       { name: 'キッチンペーパー', category: 'キッチン', days: 30 },
+      { name: 'ラップ', category: 'キッチン', days: 45 },
+      { name: 'アルミホイル', category: 'キッチン', days: 90 },
+      { name: '保存袋', category: 'キッチン', days: 45 },
+      { name: '排水口ネット', category: 'キッチン', days: 30 },
+      // 食品
+      { name: '米（5kg）', category: '食品', days: 30 },
+      { name: 'しょうゆ', category: '食品', days: 60 },
+      { name: 'みそ', category: '食品', days: 30 },
+      { name: 'サラダ油', category: '食品', days: 45 },
+      { name: '砂糖', category: '食品', days: 90 },
+      { name: '塩', category: '食品', days: 180 },
+      { name: 'マヨネーズ', category: '食品', days: 30 },
+      { name: 'ケチャップ', category: '食品', days: 45 },
+      { name: 'コーヒー', category: '食品', days: 14 },
+      { name: 'ティーバッグ', category: '食品', days: 30 },
     ],
     meal: [
-      { name: 'カレーライス', genre: '丼・ごはん', ingredients: ['玉ねぎ', 'にんじん', 'じゃがいも', '豚肉', 'カレールー'] },
+      // 肉料理
       { name: '豚の生姜焼き', genre: '肉料理', ingredients: ['豚ロース', '玉ねぎ', 'しょうが', 'キャベツ'] },
-      { name: '親子丼', genre: '丼・ごはん', ingredients: ['鶏もも肉', '玉ねぎ', '卵', '三つ葉'] },
-      { name: '鮭の塩焼き', genre: '魚料理', ingredients: ['鮭', '大根'] },
-      { name: '焼きそば', genre: '麺', ingredients: ['焼きそば麺', '豚こま肉', 'キャベツ', 'もやし'] },
-      { name: '寄せ鍋', genre: '鍋・汁物', ingredients: ['白菜', '鶏もも肉', '豆腐', 'きのこ', '長ねぎ'] },
       { name: 'ハンバーグ', genre: '肉料理', ingredients: ['合いびき肉', '玉ねぎ', 'パン粉', '卵'] },
       { name: '肉じゃが', genre: '肉料理', ingredients: ['牛こま肉', 'じゃがいも', '玉ねぎ', 'にんじん', 'しらたき'] },
-      { name: 'ナポリタン', genre: '麺', ingredients: ['スパゲッティ', 'ウインナー', 'ピーマン', '玉ねぎ', 'ケチャップ'] },
       { name: '麻婆豆腐', genre: '肉料理', ingredients: ['豆腐', 'ひき肉', '長ねぎ', '麻婆豆腐の素'] },
+      { name: '唐揚げ', genre: '肉料理', ingredients: ['鶏もも肉', 'しょうが', 'にんにく', '片栗粉'] },
+      { name: '餃子', genre: '肉料理', ingredients: ['豚ひき肉', 'キャベツ', 'ニラ', '餃子の皮'] },
+      { name: '鶏の照り焼き', genre: '肉料理', ingredients: ['鶏もも肉', 'しょうゆ', 'みりん'] },
+      { name: '回鍋肉', genre: '肉料理', ingredients: ['豚バラ肉', 'キャベツ', 'ピーマン', '甜麺醤'] },
+      { name: '青椒肉絲', genre: '肉料理', ingredients: ['牛もも肉', 'ピーマン', 'たけのこ'] },
+      { name: '豚キムチ', genre: '肉料理', ingredients: ['豚バラ肉', 'キムチ', '玉ねぎ'] },
+      { name: 'ロールキャベツ', genre: '肉料理', ingredients: ['キャベツ', '合いびき肉', '玉ねぎ', 'コンソメ'] },
+      { name: '冷しゃぶ', genre: '肉料理', ingredients: ['豚しゃぶしゃぶ用肉', 'レタス', 'トマト', 'ポン酢'] },
+      { name: '鶏むね肉のソテー', genre: '肉料理', ingredients: ['鶏むね肉', 'ブロッコリー', 'にんにく'] },
+      // 魚料理
+      { name: '鮭の塩焼き', genre: '魚料理', ingredients: ['鮭', '大根'] },
+      { name: 'サバの味噌煮', genre: '魚料理', ingredients: ['サバ', 'しょうが', 'みそ'] },
+      { name: 'ぶりの照り焼き', genre: '魚料理', ingredients: ['ぶり', 'しょうゆ', 'みりん'] },
+      { name: '鮭のホイル焼き', genre: '魚料理', ingredients: ['鮭', '玉ねぎ', 'きのこ', 'バター'] },
+      { name: 'アジの南蛮漬け', genre: '魚料理', ingredients: ['アジ', '玉ねぎ', 'にんじん', '酢'] },
+      { name: 'カレイの煮付け', genre: '魚料理', ingredients: ['カレイ', 'しょうが', 'ごぼう'] },
+      // 丼・ごはん
+      { name: 'カレーライス', genre: '丼・ごはん', ingredients: ['玉ねぎ', 'にんじん', 'じゃがいも', '豚肉', 'カレールー'] },
+      { name: '親子丼', genre: '丼・ごはん', ingredients: ['鶏もも肉', '玉ねぎ', '卵', '三つ葉'] },
+      { name: '牛丼', genre: '丼・ごはん', ingredients: ['牛こま肉', '玉ねぎ'] },
+      { name: 'チャーハン', genre: '丼・ごはん', ingredients: ['卵', '長ねぎ', 'チャーシュー'] },
+      { name: 'オムライス', genre: '丼・ごはん', ingredients: ['卵', '鶏もも肉', '玉ねぎ', 'ケチャップ'] },
+      { name: '中華丼', genre: '丼・ごはん', ingredients: ['豚こま肉', '白菜', 'にんじん', 'うずらの卵'] },
+      { name: 'タコライス', genre: '丼・ごはん', ingredients: ['合いびき肉', 'レタス', 'トマト', 'チーズ'] },
+      { name: '炊き込みご飯', genre: '丼・ごはん', ingredients: ['鶏もも肉', 'ごぼう', 'にんじん', 'しいたけ'] },
+      { name: 'キーマカレー', genre: '丼・ごはん', ingredients: ['合いびき肉', '玉ねぎ', 'トマト缶', 'カレー粉'] },
+      { name: 'ビビンバ', genre: '丼・ごはん', ingredients: ['牛ひき肉', 'もやし', 'ほうれん草', 'にんじん', '卵'] },
+      // 麺
+      { name: '焼きそば', genre: '麺', ingredients: ['焼きそば麺', '豚こま肉', 'キャベツ', 'もやし'] },
+      { name: 'ナポリタン', genre: '麺', ingredients: ['スパゲッティ', 'ウインナー', 'ピーマン', '玉ねぎ', 'ケチャップ'] },
+      { name: 'ミートソースパスタ', genre: '麺', ingredients: ['スパゲッティ', '合いびき肉', 'トマト缶', '玉ねぎ'] },
+      { name: 'ペペロンチーノ', genre: '麺', ingredients: ['スパゲッティ', 'にんにく', '唐辛子'] },
+      { name: '焼きうどん', genre: '麺', ingredients: ['うどん', '豚こま肉', 'キャベツ'] },
+      { name: '冷やし中華', genre: '麺', ingredients: ['中華麺', 'きゅうり', 'ハム', '卵'] },
+      { name: 'かけそば', genre: '麺', ingredients: ['そば', '長ねぎ', '天かす'] },
+      // 鍋・汁物
+      { name: '寄せ鍋', genre: '鍋・汁物', ingredients: ['白菜', '鶏もも肉', '豆腐', 'きのこ', '長ねぎ'] },
+      { name: '豚汁', genre: '鍋・汁物', ingredients: ['豚こま肉', '大根', 'にんじん', 'ごぼう', 'みそ'] },
+      { name: 'キムチ鍋', genre: '鍋・汁物', ingredients: ['豚バラ肉', '白菜', 'キムチ', '豆腐', 'ニラ'] },
+      { name: 'クリームシチュー', genre: '鍋・汁物', ingredients: ['鶏もも肉', 'じゃがいも', 'にんじん', '玉ねぎ', 'シチューのルー'] },
+      { name: 'ポトフ', genre: '鍋・汁物', ingredients: ['ウインナー', 'キャベツ', 'じゃがいも', 'にんじん'] },
+      { name: '湯豆腐', genre: '鍋・汁物', ingredients: ['豆腐', '昆布', '長ねぎ'] },
+      // その他
+      { name: 'グラタン', genre: 'その他', ingredients: ['マカロニ', '鶏もも肉', '玉ねぎ', '牛乳', 'チーズ'] },
+      { name: 'お好み焼き', genre: 'その他', ingredients: ['キャベツ', '豚バラ肉', '卵', 'お好み焼き粉'] },
     ],
   };
   const TPL_NOTE = {
@@ -870,6 +1099,7 @@
     justToggled: null,
     freshClear: false,
     persisted: null,
+    ringPrev: null,
   };
 
   // =========================================================
@@ -1326,6 +1556,62 @@
   }
 
   // =========================================================
+  // ヒーローの部品：項目ごとに区切ったリング、今日の月
+  // =========================================================
+  function arcPath(cx, cy, r, a0, a1) {
+    const pt = (a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+    const [x0, y0] = pt(a0);
+    const [x1, y1] = pt(a1);
+    return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+  }
+  function renderRing(done, total) {
+    const r = 47;
+    const prev = state.ringPrev;
+    state.ringPrev = done;
+    if (!total) { $('ringSegs').innerHTML = `<circle class="seg" cx="60" cy="60" r="${r}"/>`; return; }
+    if (total > 40) { // 多すぎるときは区切らずに表示
+      const C = 2 * Math.PI * r;
+      $('ringSegs').innerHTML = `<circle class="seg" cx="60" cy="60" r="${r}"/>
+        <circle class="seg on" cx="60" cy="60" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - done / total)).toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+      return;
+    }
+    const step = 360 / total;
+    const gap = total === 1 ? 0 : Math.min(6, step * 0.35);
+    let html = '';
+    for (let i = 0; i < total; i++) {
+      const a0 = -90 + i * step + gap / 2;
+      const a1 = total === 1 ? 269.9 : -90 + (i + 1) * step - gap / 2;
+      const on = i < done;
+      const lit = on && prev !== null && prev !== undefined && i >= prev;
+      html += `<path class="seg ${on ? 'on' : ''} ${lit ? 'lit' : ''}" d="${arcPath(60, 60, r, a0, a1)}"/>`;
+    }
+    $('ringSegs').innerHTML = html;
+  }
+  // 月齢（新月 2000-01-06 18:14 UTC を基準にした近似）
+  function moonInfo(dateStr) {
+    const SYN = 29.530588853;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const days = (new Date(y, m - 1, d, 21).getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
+    const age = ((days % SYN) + SYN) % SYN;
+    const k = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2; // 光っている割合
+    const names = [[1.5, '新月'], [5.5, '三日月'], [9.5, '上弦の月'], [13.5, '十三夜'], [16.5, '満月'], [20.5, '居待月'], [24.5, '下弦の月'], [28, '有明の月'], [99, '新月']];
+    return { age, k, waxing: age < SYN / 2, name: names.find(([lim]) => age < lim)[1] };
+  }
+  function moonSVG({ k, waxing }) {
+    const r = 7, cx = 8, cy = 8;
+    const rx = (r * Math.abs(1 - 2 * k)).toFixed(2);
+    // 光っている側の外周と、明暗の境目（楕円弧）で形を作る
+    const outer = waxing ? 1 : 0;
+    const inner = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
+    const lit = k < 0.02 ? '' : `<path class="lt" d="M${cx} ${cy - r}A${r} ${r} 0 0 ${outer} ${cx} ${cy + r}A${rx} ${r} 0 0 ${inner} ${cx} ${cy - r}Z"/>`;
+    return `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dk" cx="${cx}" cy="${cy}" r="${r}"/>${lit}</svg>`;
+  }
+  function renderMoon() {
+    const mi = moonInfo(state.today);
+    $('moon').innerHTML = `${moonSVG(mi)}<span>月齢 ${mi.age.toFixed(1)} · ${mi.name}</span>`;
+  }
+
+  // =========================================================
   // 描画：今日
   // =========================================================
   function renderToday() {
@@ -1343,10 +1629,11 @@
     $('sumCount').textContent = M.remaining;
     $('sumMinutes').textContent = M.due.reduce((s, e) => s + (e.kind === 'task' ? (e.item.minutes || 0) : 0), 0);
     $('doneCount').textContent = doneN;
-    $('ringBar').style.strokeDashoffset = (RING_LEN * (1 - pct)).toFixed(1);
+    renderRing(doneN, total);
     $('ringPct').textContent = hasTodayItems ? Math.round(pct * 100) + '%' : '—';
     $('ringSub').textContent = `${doneN} / ${total}`;
-    $('heroEyebrow').textContent = clear ? 'All clear' : 'Today · 残り';
+    $('heroEyebrow').textContent = clear ? 'All clear' : 'Today';
+    renderMoon();
     $('hero').classList.toggle('is-clear', clear);
 
     $('todayEmpty').hidden = !!hasAny;
@@ -1498,7 +1785,7 @@
 
     if (state.shopTab === 'list') {
       html += `<form class="quick" id="quickAdd" autocomplete="off">
-        <input type="text" id="quickName" maxlength="50" placeholder="買うものを追加（例：牛乳）" enterkeyhint="done">
+        <input type="text" id="quickName" maxlength="50" placeholder="買うものを追加" enterkeyhint="done">
         <button type="submit" class="btn primary">追加</button>
       </form>`;
       const auto = autoShop();
@@ -1604,19 +1891,29 @@
     $('tplList').innerHTML = list.map((tp, i) => {
       const done = names.has(tp.name);
       return `<label class="tpl ${done ? 'done' : ''}">
-        <input type="checkbox" data-tpl="${i}" ${done ? 'disabled' : 'checked'}>
+        <input type="checkbox" data-tpl="${i}" ${done ? 'disabled' : ''}>
         <span class="grow">${esc(tp.name)}<span class="sub">${esc(sub(tp))}</span></span>
         ${done ? '<span class="eyebrow">Added</span>' : ''}
       </label>`;
     }).join('');
-    $('tplAddBtn').disabled = list.every((tp) => names.has(tp.name));
+    updateTplButtons();
+    renderLookSettings();
     $('exportText').value = backupJSON();
     const lb = getLastBackup();
     $('backupStatus').innerHTML = `最終バックアップ：<b>${lb ? esc(fmtMD(lb)) + (lb === state.today ? '（今日）' : `（${diffDays(state.today, lb)}日前）`) : 'まだありません'}</b>`;
     $('installPanel').hidden = isStandalone();
     $('statsLine').innerHTML = `家事 ${D.tasks.length} · ルーティン ${D.routines.length} · 消耗品 ${D.stocks.length} · 献立 ${D.meals.length} · 買い物 ${D.shopping.length}<br>`
       + `起動方法：${isStandalone() ? 'ホーム画面のアプリ' : 'ブラウザ'} · 保存の保護：${state.persisted === true ? '有効' : state.persisted === false ? 'ブラウザ任せ' : '不明'}`;
-    applyTheme(getTheme());
+  }
+
+  function updateTplButtons() {
+    const boxes = [...document.querySelectorAll('#tplList input[data-tpl]:not(:disabled)')];
+    const n = boxes.filter((b) => b.checked).length;
+    $('tplAddBtn').textContent = n ? `選んだ ${n}件を追加` : '項目を選んでください';
+    $('tplAddBtn').disabled = n === 0;
+    $('tplAllBtn').hidden = boxes.length === 0;
+    $('tplAllBtn').textContent = boxes.length && n === boxes.length ? '選択を解除' : 'すべて選択';
+    $('tplCount').textContent = `${boxes.length}件 追加できます`;
   }
 
   // =========================================================
@@ -1668,17 +1965,139 @@
   const isStandalone = () => !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
 
   // =========================================================
-  // テーマ
+  // テーマ・色（アクセントカラーと背景のトーンは自分で選べる）
   // =========================================================
-  function getTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'auto'; } catch (_) { return 'auto'; }
+  const ACCENT_KEY = 'kurashi.accent';
+  const TONE_KEY = 'kurashi.tone';
+  const ACCENTS = [
+    { hex: '#C6F432', name: 'ライム' },
+    { hex: '#3EE6D2', name: 'シアン' },
+    { hex: '#5CB8FF', name: 'スカイ' },
+    { hex: '#A98BFF', name: 'バイオレット' },
+    { hex: '#FF7EB6', name: 'ピンク' },
+    { hex: '#FF8A5C', name: 'コーラル' },
+    { hex: '#F2C14E', name: 'ゴールド' },
+    { hex: '#EDEBE4', name: 'ミルク' },
+  ];
+  const TONES = [
+    { id: 'ink', name: '墨', dark: '#0E0F0C', light: '#EFEDE6' },
+    { id: 'night', name: '夜空', dark: '#0A0D18', light: '#ECEFF5' },
+    { id: 'forest', name: '深緑', dark: '#0A110D', light: '#ECF1EC' },
+    { id: 'dusk', name: '宵', dark: '#110D17', light: '#F1EDF4' },
+    { id: 'cocoa', name: '焦茶', dark: '#14100D', light: '#F3EEE9' },
+    { id: 'jet', name: '漆黒', dark: '#050505', light: '#F4F4F4' },
+  ];
+  function getPref(key, def) {
+    try { return localStorage.getItem(key) || def; } catch (_) { return def; }
   }
-  function applyTheme(v) {
-    if (v === 'dark' || v === 'light') document.documentElement.dataset.theme = v;
-    else delete document.documentElement.dataset.theme;
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    $('metaTheme').setAttribute('content', bg || '#0E0F0C');
+  function setPref(key, v) {
+    try { localStorage.setItem(key, v); } catch (_) { /* 保存できなくても表示は切替 */ }
+  }
+  function removePref(key) {
+    try { localStorage.removeItem(key); } catch (_) { /* noop */ }
+  }
+  const getTheme = () => getPref(THEME_KEY, 'auto');
+  const isHex = (v) => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
+  const getAccent = () => { const a = getPref(ACCENT_KEY, ACCENTS[0].hex); return isHex(a) ? a.toUpperCase() : ACCENTS[0].hex; };
+  const getTone = () => TONES.find((t) => t.id === getPref(TONE_KEY, 'ink')) || TONES[0];
+
+  // 色の計算
+  function hexToRgb(h) {
+    const n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const rgbToHex = (r, g, b) => '#' + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  function mixHex(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+  }
+  function luminance(h) {
+    const c = hexToRgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrastRatio(a, b) {
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  // 背景に対して見やすい濃さになるまで、白（または黒）に寄せる
+  function ensureContrast(c, bg, min, toward) {
+    let out = c;
+    for (let i = 1; i <= 10 && contrastRatio(out, bg) < min; i++) out = mixHex(c, toward, i * 0.1);
+    return out;
+  }
+  function hexToHsl(h) {
+    const [r, g, b] = hexToRgb(h).map((v) => v / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let hh = 0, ss = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      ss = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) hh = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) hh = (b - r) / d + 2;
+      else hh = (r - g) / d + 4;
+      hh *= 60;
+    }
+    return [hh, ss, l];
+  }
+  function hslToHex(h, s, l) {
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return rgbToHex(f(0) * 255, f(8) * 255, f(4) * 255);
+  }
+  // オーロラの2色目：アクセントの色相を回した色（色みが薄いときは青紫）
+  function glowFor(accent) {
+    const [h, s] = hexToHsl(accent);
+    if (s < 0.25) return '#7B6CFF';
+    return hslToHex((h + 150) % 360, Math.max(0.6, s), 0.62);
+  }
+  const hexA = (h, a) => { const [r, g, b] = hexToRgb(h); return `rgba(${r}, ${g}, ${b}, ${a})`; };
+
+  function isDarkMode() {
+    const t = getTheme();
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+  }
+  function applyTheme() {
+    const v = getTheme();
+    const root = document.documentElement;
+    if (v === 'dark' || v === 'light') root.dataset.theme = v;
+    else delete root.dataset.theme;
+    const dark = isDarkMode();
+    root.dataset.mode = dark ? 'dark' : 'light';
+    const bg = dark ? getTone().dark : getTone().light;
+    const accent = getAccent();
+    const ink = contrastRatio(accent, '#0E0F0C') >= contrastRatio(accent, '#FFFFFF') ? '#0E0F0C' : '#FFFFFF';
+    const set = (k, val) => root.style.setProperty(k, val);
+    set('--bg', bg);
+    set('--surface', dark ? mixHex(bg, '#FFFFFF', 0.045) : mixHex(bg, '#FFFFFF', 0.6));
+    set('--surface-2', dark ? mixHex(bg, '#FFFFFF', 0.085) : mixHex(bg, '#000000', 0.05));
+    set('--line', dark ? mixHex(bg, '#FFFFFF', 0.13) : mixHex(bg, '#000000', 0.11));
+    set('--accent', accent);
+    set('--accent-strong', ensureContrast(accent, bg, 3, dark ? '#FFFFFF' : '#000000'));
+    set('--ink', ink);
+    set('--glow2', glowFor(accent));
+    set('--fab-glow', `0 8px 26px ${hexA(accent, dark ? 0.3 : 0.35)}`);
+    const check = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='${ink}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>`;
+    set('--check-img', `url("data:image/svg+xml,${encodeURIComponent(check)}")`);
+    $('metaTheme').setAttribute('content', bg);
     document.querySelectorAll('#themeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.themeOpt === v));
+  }
+  function renderLookSettings() {
+    const accent = getAccent();
+    const isPreset = ACCENTS.some((a) => a.hex === accent);
+    $('accentSwatches').innerHTML = ACCENTS.map((a) => `<button class="sw-item ${a.hex === accent ? 'active' : ''}" data-act="set-accent" data-accent="${a.hex}" aria-label="${a.name}">
+        <span class="swatch" style="--c:${a.hex}"></span><small>${a.name}</small></button>`).join('') +
+      `<label class="sw-item custom ${isPreset ? '' : 'active'}" style="--c:${accent}">
+        <span class="swatch"></span><small>カスタム</small>
+        <input type="color" id="accentCustom" value="${accent.toLowerCase()}" aria-label="好きな色を選ぶ"></label>`;
+    const dark = isDarkMode();
+    const tone = getTone();
+    $('toneSwatches').innerHTML = TONES.map((t) => `<button class="sw-item ${t.id === tone.id ? 'active' : ''}" data-act="set-tone" data-tone="${t.id}" aria-label="${t.name}">
+        <span class="swatch" style="--c:${dark ? t.dark : t.light}"></span><small>${t.name}</small></button>`).join('');
+    document.querySelectorAll('#themeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.themeOpt === getTheme()));
   }
 
   // =========================================================
@@ -1819,7 +2238,7 @@
     task: {
       coll: 'tasks', title: '家事',
       fields: [
-        nameField('例：お風呂掃除'),
+        nameField(''),
         { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: TASK_CATS },
         { k: 'cycle', t: 'num', ey: 'Cycle', label: '周期', unit: '日ごと', min: 1, max: 3650, req: true, chips: CYCLE_PRESETS.map((p) => ({ v: p.days, label: p.label })) },
         { k: 'last', t: 'date', ey: 'Last', label: '前回実施日', hint: '空欄（未記録）の場合は「今日やること」に表示されます。' },
@@ -1832,7 +2251,7 @@
     routine: {
       coll: 'routines', title: 'ルーティン',
       fields: [
-        nameField('例：歯磨き（朝）'),
+        nameField(''),
         { k: 'slot', t: 'pick', ey: 'When', label: '時間帯', options: SLOTS.map((s) => ({ v: s.v, label: s.label })) },
         { k: 'days', t: 'weekdays', ey: 'Days', label: '曜日', hint: '何も選ばない場合は毎日です。' },
       ],
@@ -1842,7 +2261,7 @@
     stock: {
       coll: 'stocks', title: '消耗品',
       fields: [
-        nameField('例：トイレットペーパー（1パック）'),
+        nameField(''),
         { k: 'category', t: 'cat', ey: 'Tag', label: 'カテゴリ', defaults: STOCK_CATS },
         { k: 'days', t: 'num', ey: 'Life', label: '1個あたりもつ日数（目安）', unit: '日', min: 1, max: 3650, req: true, chips: numChips([7, 14, 30, 60, 90], '日') },
         { k: 'stock', t: 'num', ey: 'Stock', label: '在庫（未開封の数）', unit: '個', min: 0, max: 999, req: true, chips: numChips([0, 1, 2, 3, 5], '個') },
@@ -1860,9 +2279,9 @@
     meal: {
       coll: 'meals', title: '献立',
       fields: [
-        nameField('例：カレーライス'),
+        nameField(''),
         { k: 'genre', t: 'cat', ey: 'Genre', label: 'ジャンル', defaults: GENRES },
-        { k: 'ingredients', t: 'area', ey: 'Items', label: '材料（1行に1つ）', ph: '玉ねぎ\nにんじん\nじゃがいも' },
+        { k: 'ingredients', t: 'area', ey: 'Items', label: '材料（1行に1つ）', ph: '' },
         { k: 'last', t: 'date', ey: 'Last', label: '前回作った日', hint: '空欄の場合は「まだ作ったことがない」扱いで、優先して提案されます。' },
       ],
       defaults: () => ({ ingredients: [], last: null }),
@@ -1871,8 +2290,8 @@
     shop: {
       coll: 'shopping', title: '買い物',
       fields: [
-        nameField('例：牛乳'),
-        { k: 'qty', t: 'text', ey: 'Memo', label: '数量・メモ', ph: '例：2本、低脂肪', max: 30 },
+        nameField(''),
+        { k: 'qty', t: 'text', ey: 'Memo', label: '数量・メモ', ph: '', max: 30 },
       ],
       defaults: () => ({ qty: '' }),
       create: (v) => ({ id: uid(), ...v, done: false, doneAt: null, source: 'manual' }),
@@ -2020,7 +2439,7 @@
   }
   function openChooser() {
     const items = [
-      ['task', 'cycle', '家事', '周期で繰り返す掃除・洗濯など'],
+      ['task', 'house', '家事', '周期で繰り返す掃除・洗濯など'],
       ['routine', 'routine', 'ルーティン', '毎日のチェックリスト'],
       ['stock', 'box', '消耗品', '交換と在庫切れを予測'],
       ['meal', 'bowl', '献立', '自炊のローテーション'],
@@ -2116,6 +2535,9 @@
         if (el.dataset.scroll && $(el.dataset.scroll)) $(el.dataset.scroll).scrollIntoView({ block: 'start' });
         break;
       case 'goto-settings': go('settings'); break;
+      case 'set-accent': setPref(ACCENT_KEY, el.dataset.accent); applyTheme(); renderLookSettings(); break;
+      case 'set-tone': setPref(TONE_KEY, el.dataset.tone); applyTheme(); renderLookSettings(); break;
+      case 'reset-look': removePref(ACCENT_KEY); removePref(TONE_KEY); applyTheme(); renderLookSettings(); showToast('はじめの色に戻しました'); break;
       case 'goto-tpl': state.tplKind = kind; go('settings'); break;
       default: break;
     }
@@ -2130,6 +2552,10 @@
   });
   document.addEventListener('input', (e) => {
     if (e.target.closest('#entryForm') && e.target.type === 'number') syncChips();
+    if (e.target.id === 'accentCustom' && isHex(e.target.value)) { setPref(ACCENT_KEY, e.target.value); applyTheme(); }
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'accentCustom') renderLookSettings();
   });
 
   document.addEventListener('submit', (e) => {
@@ -2201,8 +2627,9 @@
   $('themeSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-theme-opt]');
     if (!b) return;
-    try { localStorage.setItem(THEME_KEY, b.dataset.themeOpt); } catch (_) { /* 保存できなくても表示は切替 */ }
-    applyTheme(b.dataset.themeOpt);
+    setPref(THEME_KEY, b.dataset.themeOpt);
+    applyTheme();
+    renderLookSettings();
   });
   $('search').addEventListener('input', (e) => {
     state.search = e.target.value;
@@ -2218,6 +2645,13 @@
   });
 
   // おすすめ項目の追加
+  $('tplList').addEventListener('change', updateTplButtons);
+  $('tplAllBtn').addEventListener('click', () => {
+    const boxes = [...document.querySelectorAll('#tplList input[data-tpl]:not(:disabled)')];
+    const all = boxes.every((b) => b.checked);
+    boxes.forEach((b) => { b.checked = !all; });
+    updateTplButtons();
+  });
   $('tplAddBtn').addEventListener('click', () => {
     const kind = state.tplKind;
     const idx = [...document.querySelectorAll('#tplList input[data-tpl]:checked:not(:disabled)')].map((c) => Number(c.dataset.tpl));
@@ -2321,13 +2755,13 @@
   // 端末のテーマ切替に追従（ブラウザのバー色）
   if (window.matchMedia) {
     const mq = matchMedia('(prefers-color-scheme: light)');
-    if (mq.addEventListener) mq.addEventListener('change', () => applyTheme(getTheme()));
+    if (mq.addEventListener) mq.addEventListener('change', () => { applyTheme(); if (state.view === 'settings') renderLookSettings(); });
   }
 
   // =========================================================
   // 起動
   // =========================================================
-  applyTheme(getTheme());
+  applyTheme();
   state.today = localDateStr();
   const loaded = load();
   state.D = loaded.data;
